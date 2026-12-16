@@ -1,0 +1,3011 @@
+<!doctype html>
+<html lang="it" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; font-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; child-src 'none'; form-action 'none'; base-uri 'none';">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Aegiron · Cassaforte Locale</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f6ef7'/%3E%3Cstop offset='100%25' stop-color='%23253ee0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M32 4L56 15.5v18.2C56 48.3 45.8 57.7 32 60 18.2 57.7 8 48.3 8 33.7V15.5L32 4z' fill='url(%23g)'/%3E%3Cpath d='M32 12.5l15.5 7.5v12.4c0 9.4-6.6 15.6-15.5 17.3-8.9-1.7-15.5-7.9-15.5-17.3V20L32 12.5z' fill='none' stroke='%23fff' stroke-opacity='.36' stroke-width='1.8'/%3E%3Ccircle cx='32' cy='28.8' r='4.8' fill='%23fff'/%3E%3Cpath d='M29.9 32h4.2l1.4 8.8h-7L29.9 32z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #eef2f7;
+  --bg-glow: rgba(41, 69, 232, 0.065);
+  --surface: #ffffff;
+  --surface-2: #f6f8fc;
+  --surface-3: #eaeff7;
+  --ink: #0b1324;
+  --ink-2: #2c3a54;
+  --mute: #60708a;
+  --line: rgba(15, 25, 46, 0.105);
+  --line-strong: rgba(15, 25, 46, 0.23);
+  --specular: rgba(255, 255, 255, 0.85);
+  --accent: #2945e8;
+  --accent-hover: #1e37c8;
+  --accent-soft: rgba(41, 69, 232, 0.10);
+  --accent-ink: #ffffff;
+  --ok: #059669;
+  --ok-soft: rgba(5, 150, 105, 0.11);
+  --err: #dc2626;
+  --err-soft: rgba(220, 38, 38, 0.10);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.11);
+  --shadow-lg: 0 26px 64px -18px rgba(11, 19, 36, 0.13), 0 4px 18px -4px rgba(11, 19, 36, 0.05);
+  --shadow-sm: 0 2px 6px rgba(11, 19, 36, 0.045);
+  --dial-face: #fcfdff;
+  --dial-inner: #f2f6fc;
+  --sans: "Inter", "Segoe UI Variable Text", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+  --radius-xl: 24px;
+  --radius-md: 12px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #060a11;
+    --bg-glow: rgba(88, 117, 255, 0.085);
+    --surface: #0c1320;
+    --surface-2: #111a2b;
+    --surface-3: #172338;
+    --ink: #eef3fb;
+    --ink-2: #b9c6dc;
+    --mute: #7e8fa9;
+    --line: rgba(148, 171, 208, 0.13);
+    --line-strong: rgba(148, 171, 208, 0.27);
+    --specular: rgba(255, 255, 255, 0.05);
+    --accent: #5b78ff;
+    --accent-hover: #718bff;
+    --accent-soft: rgba(91, 120, 255, 0.145);
+    --accent-ink: #ffffff;
+    --ok: #10b981;
+    --ok-soft: rgba(16, 185, 129, 0.14);
+    --err: #fb7185;
+    --err-soft: rgba(251, 113, 133, 0.135);
+    --warn: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.135);
+    --shadow-lg: 0 30px 74px -16px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.03);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.30);
+    --dial-face: #10192a;
+    --dial-inner: #0a111d;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #060a11;
+  --bg-glow: rgba(88, 117, 255, 0.085);
+  --surface: #0c1320;
+  --surface-2: #111a2b;
+  --surface-3: #172338;
+  --ink: #eef3fb;
+  --ink-2: #b9c6dc;
+  --mute: #7e8fa9;
+  --line: rgba(148, 171, 208, 0.13);
+  --line-strong: rgba(148, 171, 208, 0.27);
+  --specular: rgba(255, 255, 255, 0.05);
+  --accent: #5b78ff;
+  --accent-hover: #718bff;
+  --accent-soft: rgba(91, 120, 255, 0.145);
+  --accent-ink: #ffffff;
+  --ok: #10b981;
+  --ok-soft: rgba(16, 185, 129, 0.14);
+  --err: #fb7185;
+  --err-soft: rgba(251, 113, 133, 0.135);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.135);
+  --shadow-lg: 0 30px 74px -16px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.30);
+  --dial-face: #10192a;
+  --dial-inner: #0a111d;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(920px 520px at 12% -6%, var(--bg-glow), transparent 70%),
+    radial-gradient(840px 480px at 90% 106%, var(--bg-glow), transparent 70%);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--sans);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px 36px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+[hidden] { display: none !important; }
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes haloSpin {
+  to { stroke-dashoffset: -44; }
+}
+
+.ico {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+.shell {
+  width: 100%;
+  max-width: 980px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.crest {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: linear-gradient(145deg, var(--accent), var(--accent-hover));
+  box-shadow: 0 10px 22px -6px var(--accent-soft), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.crest svg {
+  width: 27px;
+  height: 27px;
+}
+
+.brand-txt h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 760;
+  letter-spacing: -0.028em;
+  line-height: 1.15;
+}
+
+.brand-txt p {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--mute);
+  letter-spacing: 0.01em;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badge-airgap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  font-size: 12.5px;
+  font-weight: 650;
+  border: 1px solid color-mix(in srgb, var(--ok) 26%, transparent);
+}
+
+.badge-airgap .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ok);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 24%, transparent);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s, background 0.16s, color 0.16s;
+}
+
+.icon-btn:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  color: var(--ink);
+  background: var(--surface-2);
+}
+
+.vault-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg), inset 0 1px 0 var(--specular);
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  overflow: hidden;
+  position: relative;
+}
+
+@media (max-width: 860px) {
+  .vault-card {
+    grid-template-columns: 1fr;
+  }
+}
+
+.col-stage {
+  padding: 28px 28px 26px;
+  background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 860px) {
+  .col-stage {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 22px 20px;
+  }
+}
+
+.col-ctrl {
+  padding: 28px 30px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (max-width: 860px) {
+  .col-ctrl {
+    padding: 22px 20px;
+  }
+}
+
+.mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface-3);
+  border: 1px solid var(--line);
+  gap: 4px;
+}
+
+.mode-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--mute);
+  font-weight: 650;
+  font-size: 14px;
+  transition: background 0.18s, color 0.18s, box-shadow 0.18s;
+}
+
+.mode-switch button:hover:not([aria-pressed="true"]):not(:disabled) {
+  color: var(--ink);
+}
+
+.mode-switch button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--line);
+}
+
+.stage-wrap {
+  margin: 22px 0 16px;
+  display: grid;
+  place-items: center;
+  flex: 1;
+}
+
+.dial {
+  position: relative;
+  width: min(292px, 76vw);
+  aspect-ratio: 1;
+  border: 0;
+  background: none;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--ink);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dial:hover:not(:disabled) {
+  transform: scale(1.012);
+}
+
+.dial:active:not(:disabled) {
+  transform: scale(0.992);
+}
+
+.dial svg.dial-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.dial .outer-halo {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.dial[data-over="true"] .outer-halo {
+  opacity: 0.78;
+  animation: haloSpin 1.4s linear infinite;
+}
+
+.dial .plate-outer {
+  fill: var(--dial-face);
+  stroke: var(--line);
+  stroke-width: 1.25;
+  transition: stroke 0.25s, fill 0.25s;
+}
+
+.dial .plate-inner {
+  fill: var(--dial-inner);
+  stroke: var(--line);
+  stroke-width: 1;
+  transition: stroke 0.25s;
+}
+
+.dial .inner-guilloche {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 0.9;
+  stroke-dasharray: 2 4;
+  opacity: 0.75;
+}
+
+.dial .crosshair {
+  stroke: var(--line-strong);
+  stroke-width: 1.1;
+  opacity: 0.6;
+}
+
+.dial .tick {
+  stroke: var(--line-strong);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  opacity: 0.52;
+  transition: stroke 0.16s, opacity 0.16s;
+}
+
+.dial .tick.major {
+  stroke-width: 2.3;
+  opacity: 0.85;
+}
+
+.dial .tick.on {
+  stroke: var(--accent);
+  opacity: 1;
+}
+
+.dial .arc-track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 2.5;
+}
+
+.dial .arc-prog {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3.1;
+  stroke-linecap: round;
+  transform: rotate(-90deg);
+  transform-origin: 160px 160px;
+  transition: stroke-dashoffset 0.16s ease-out, stroke 0.2s;
+}
+
+.dial[data-over="true"] .plate-outer {
+  stroke: var(--accent);
+  fill: color-mix(in srgb, var(--accent) 8%, var(--dial-face));
+}
+
+.dial[data-state="ready"] .plate-inner {
+  stroke: var(--accent);
+}
+
+.dial[data-state="done"] .arc-prog,
+.dial[data-state="done"] .tick.on,
+.dial[data-state="done"] .plate-inner {
+  stroke: var(--ok);
+}
+
+.dial[data-state="error"] .arc-prog,
+.dial[data-state="error"] .plate-inner {
+  stroke: var(--err);
+}
+
+.dial[data-state="error"] .tick {
+  stroke: color-mix(in srgb, var(--err) 55%, var(--line));
+}
+
+.dial[data-state="busy"] {
+  cursor: progress;
+}
+
+.dial[data-state="busy"] .dial-emblem svg {
+  animation: orbitSpin 1s linear infinite;
+}
+
+.dial-center {
+  position: absolute;
+  inset: 21%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.dial-emblem {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.dial[data-state="done"] .dial-emblem {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 35%, var(--line));
+  background: var(--ok-soft);
+}
+
+.dial[data-state="error"] .dial-emblem {
+  color: var(--err);
+  border-color: color-mix(in srgb, var(--err) 35%, var(--line));
+  background: var(--err-soft);
+}
+
+.dial-emblem svg {
+  width: 21px;
+  height: 21px;
+}
+
+.dial-title {
+  font-size: 20px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dial[data-state="busy"] .dial-title {
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dial-sub {
+  font-size: 12.5px;
+  color: var(--mute);
+  max-width: 20ch;
+  line-height: 1.35;
+}
+
+.pick-row {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8.5px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.pill-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.staging-box {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.staging-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 13px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+}
+
+.staging-head strong {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.text-act {
+  border: 0;
+  background: none;
+  padding: 2px 6px;
+  border-radius: 6px;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+
+.text-act:hover {
+  background: var(--accent-soft);
+}
+
+.file-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 175px;
+  overflow-y: auto;
+}
+
+.file-list li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+
+.file-list li:last-child {
+  border-bottom: 0;
+}
+
+.file-list .f-ico {
+  color: var(--mute);
+  display: grid;
+  place-items: center;
+}
+
+.file-list .f-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.file-list .f-size {
+  color: var(--mute);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rm-btn {
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.rm-btn:hover {
+  background: var(--err-soft);
+  color: var(--err);
+}
+
+.sec-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.sec-title h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sec-title span {
+  font-size: 12px;
+  color: var(--mute);
+}
+
+.field {
+  margin-bottom: 15px;
+}
+
+.field-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.field-top label {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+
+.mini-tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.chip-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  border-radius: 7px;
+  padding: 3.5px 8.5px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.chip-act:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.chip-act .ico {
+  width: 14px;
+  height: 14px;
+}
+
+.gen-drawer {
+  margin-bottom: 10px;
+  padding: 11px 12px;
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+}
+
+.gen-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.gen-modes {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.gen-modes button {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 7px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mute);
+}
+
+.gen-modes button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.gen-preview {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  word-break: break-all;
+  margin-bottom: 8px;
+  color: var(--ink);
+  user-select: all;
+}
+
+.gen-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.inp-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inp-wrap input {
+  width: 100%;
+  padding: 12.5px 48px 12.5px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  font-size: 15px;
+  transition: border-color 0.16s, background 0.16s, box-shadow 0.16s;
+}
+
+.inp-wrap input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.inp-end {
+  position: absolute;
+  right: 7px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.eye-btn {
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+.eye-btn:hover {
+  color: var(--ink);
+  background: var(--surface-3);
+}
+
+.match-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--ok);
+}
+
+.match-pill.bad {
+  color: var(--err);
+}
+
+.meter-box {
+  margin-top: 8px;
+}
+
+.meter-bars {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 5px;
+}
+
+.meter-bars i {
+  height: 4.5px;
+  border-radius: 99px;
+  background: var(--surface-3);
+  transition: background 0.22s;
+}
+
+.meter-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--mute);
+  margin-top: 5px;
+  min-height: 18px;
+}
+
+.meter-caption b {
+  font-weight: 650;
+}
+
+.adv-box {
+  margin: 14px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+
+.adv-box summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-2);
+  user-select: none;
+}
+
+.adv-box summary::-webkit-details-marker { display: none; }
+
+.adv-sum-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adv-badge {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.adv-chev {
+  transition: transform 0.18s;
+  color: var(--mute);
+}
+
+.adv-box[open] .adv-chev {
+  transform: rotate(180deg);
+}
+
+.adv-body {
+  padding: 12px 13px 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.adv-row-label {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--ink-2);
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.keyfile-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.kf-pill {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 1px dashed var(--line-strong);
+  background: var(--surface);
+  font-size: 12.5px;
+  color: var(--mute);
+}
+
+.kf-pill.active {
+  border-style: solid;
+  border-color: var(--accent);
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+
+.kf-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.seg-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.seg-3 button {
+  border: 0;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--mute);
+}
+
+.seg-3 button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.chk-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  cursor: pointer;
+  user-select: none;
+}
+
+.switch-inp {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  border: 1px solid var(--line-strong);
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.18s, border-color 0.18s;
+}
+
+.switch-inp::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  transition: transform 0.18s, background 0.18s;
+}
+
+.switch-inp:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.switch-inp:checked::after {
+  transform: translateX(16px);
+  background: #ffffff;
+}
+
+.cta-btn {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-hover) 100%);
+  color: var(--accent-ink);
+  font-weight: 700;
+  font-size: 15.5px;
+  padding: 14.5px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--accent) 55%, transparent), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.1s, filter 0.16s, opacity 0.2s;
+}
+
+.cta-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.cta-btn:active:not(:disabled) {
+  transform: scale(0.992);
+}
+
+.cta-btn:disabled {
+  opacity: 0.48;
+  box-shadow: none;
+}
+
+.status-banner {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.status-banner.ok {
+  background: var(--ok-soft);
+  border-color: color-mix(in srgb, var(--ok) 30%, transparent);
+}
+
+.status-banner.err {
+  background: var(--err-soft);
+  border-color: color-mix(in srgb, var(--err) 30%, transparent);
+}
+
+.status-banner.warn {
+  background: var(--warn-soft);
+  border-color: color-mix(in srgb, var(--warn) 30%, transparent);
+}
+
+.status-banner .st-ico {
+  margin-top: 1px;
+}
+
+.status-banner.ok .st-ico { color: var(--ok); }
+.status-banner.err .st-ico { color: var(--err); }
+.status-banner.warn .st-ico { color: var(--warn); }
+
+.status-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.status-body b {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.status-body .st-act {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  border: 1px solid currentColor;
+  background: transparent;
+  font-weight: 650;
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.vault-out {
+  margin-top: 16px;
+  border: 1px solid color-mix(in srgb, var(--ok) 32%, var(--line));
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.vault-out-head {
+  padding: 10px 13px;
+  background: var(--ok-soft);
+  border-bottom: 1px solid color-mix(in srgb, var(--ok) 22%, var(--line));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.verified-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  color: var(--ok);
+}
+
+.wipe-timer {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--mute);
+  font-variant-numeric: tabular-nums;
+}
+
+.filter-wrap {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.filter-wrap input {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 12.5px;
+}
+
+.dl-mini {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: 7px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dl-mini:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.vault-out-foot {
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.zip-btn {
+  width: 100%;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.zip-btn:hover {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.footbar {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 6px;
+  font-size: 12.5px;
+  color: var(--mute);
+  flex-wrap: wrap;
+}
+
+.foot-warn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--warn);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-crest" viewBox="0 0 32 32">
+    <path d="M16 2.5L28 8.5v9c0 7.6-5.2 12.4-12 13.8C9.2 29.9 4 25.1 4 17.5v-9L16 2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16 7.2l7.5 3.8v6.2c0 4.6-3.2 7.7-7.5 8.6-4.3-.9-7.5-4-7.5-8.6V11L16 7.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity=".55" stroke-linejoin="round"/>
+    <circle cx="16" cy="14.6" r="2.4" fill="currentColor"/>
+    <path d="M14.9 16.4h2.2l.8 4.6h-3.8l.8-4.6z" fill="currentColor"/>
+  </symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24">
+    <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/>
+    <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>
+    <circle cx="12" cy="15.5" r="1.25" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-unlock" viewBox="0 0 24 24">
+    <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/>
+    <path d="M8 10.5V7.5a4 4 0 0 1 7.5-1.9"/>
+    <circle cx="12" cy="15.5" r="1.25" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-shield-ok" viewBox="0 0 24 24">
+    <path d="M12 3l8 3.8v5.5c0 5-3.4 8.3-8 9.7-4.6-1.4-8-4.7-8-9.7V6.8L12 3z"/>
+    <path d="M8.7 12.3l2.2 2.2 4.5-4.6"/>
+  </symbol>
+  <symbol id="i-file" viewBox="0 0 24 24">
+    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
+    <path d="M14 3v5h5"/>
+  </symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24">
+    <path d="M3 7a2 2 0 0 1 2-2h4.2l2 2.2H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+  </symbol>
+  <symbol id="i-zip" viewBox="0 0 24 24">
+    <rect x="4" y="3" width="16" height="18" rx="2.5"/>
+    <path d="M12 3v2m0 2v2m0 2v2"/>
+    <rect x="10.5" y="13" width="3" height="4" rx=".8"/>
+  </symbol>
+  <symbol id="i-key" viewBox="0 0 24 24">
+    <circle cx="8" cy="15" r="4"/>
+    <path d="M10.9 12.1L20 3m-2 2l2.5 2.5M15 8l2 2"/>
+  </symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="3.2"/>
+    <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/>
+    <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/>
+    <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+    <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
+    <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24">
+    <path d="M2.2 12S5.8 5.5 12 5.5 21.8 12 21.8 12 18.2 18.5 12 18.5 2.2 12 2.2 12z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24">
+    <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+    <path d="M9.9 5.8A10.4 10.4 0 0 1 12 5.5c6.2 0 9.8 6.5 9.8 6.5a15.9 15.9 0 0 1-3.4 4.3M6.3 6.4A15.7 15.7 0 0 0 2.2 12s3.6 6.5 9.8 6.5a10.2 10.2 0 0 0 5.4-1.5"/>
+  </symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24">
+    <rect x="9" y="9" width="11" height="11" rx="2"/>
+    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="M4.5 12.5l5 5L19.5 7.5"/>
+  </symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24">
+    <path d="M12 4L2.8 20h18.4L12 4z"/>
+    <path d="M12 10v4.5M12 17.5h.01"/>
+  </symbol>
+  <symbol id="i-download" viewBox="0 0 24 24">
+    <path d="M12 4v11m0 0l-4-4m4 4l4-4"/>
+    <path d="M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"/>
+  </symbol>
+  <symbol id="i-x" viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6L6 18"/>
+  </symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24">
+    <path d="M4 6h16M4 12h16M4 18h16"/>
+    <circle cx="9" cy="6" r="2" fill="var(--surface)"/>
+    <circle cx="15" cy="12" r="2" fill="var(--surface)"/>
+    <circle cx="10" cy="18" r="2" fill="var(--surface)"/>
+  </symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24">
+    <path d="M6 9l6 6 6-6"/>
+  </symbol>
+  <symbol id="i-broom" viewBox="0 0 24 24">
+    <path d="M12 3v8M5 21l2-7h10l2 7H5zM6.5 14a5.5 5.5 0 0 1 11 0"/>
+  </symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="4"/>
+    <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
+  </symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24">
+    <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/>
+  </symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24">
+    <rect x="3" y="4" width="18" height="13" rx="2"/>
+    <path d="M8 21h8M12 17v4"/>
+  </symbol>
+  <symbol id="i-orbit" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5" stroke-opacity=".26"/>
+    <path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5"/>
+  </symbol>
+</svg>
+
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <div class="crest" aria-hidden="true">
+        <svg class="ico"><use href="#i-crest"/></svg>
+      </div>
+      <div class="brand-txt">
+        <h1>Aegiron</h1>
+        <p>Protezione file e archivi ad esecuzione locale</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="badge-airgap" title="Nessuna connessione di rete consentita dalla pagina">
+        <span class="dot" aria-hidden="true"></span>
+        Locale · Zero Rete
+      </span>
+      <button class="icon-btn" id="btnWipe" type="button" title="Azzera credenziali, memoria temporanea e file decifrati">
+        <svg class="ico"><use href="#i-broom"/></svg>
+        <span>Pulisci RAM</span>
+      </button>
+      <button class="icon-btn" id="btnTheme" type="button" title="Cambia tema visivo">
+        <svg class="ico"><use id="themeUse" href="#i-auto"/></svg>
+        <span id="themeLbl">Auto</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="vault-card">
+    <section class="col-stage" aria-label="Area selezione file">
+      <div class="mode-switch" role="group" aria-label="Modalità operativa">
+        <button id="mEnc" type="button" aria-pressed="true">
+          <svg class="ico"><use href="#i-lock"/></svg>
+          <span>Cifra</span>
+        </button>
+        <button id="mDec" type="button" aria-pressed="false">
+          <svg class="ico"><use href="#i-unlock"/></svg>
+          <span>Decifra</span>
+        </button>
+      </div>
+
+      <div class="stage-wrap">
+        <button class="dial" id="dial" type="button" data-state="idle" aria-live="polite">
+          <svg class="dial-svg" viewBox="0 0 320 320" aria-hidden="true">
+            <circle class="outer-halo" cx="160" cy="160" r="154" stroke-dasharray="6 5"/>
+            <circle class="plate-outer" cx="160" cy="160" r="148"/>
+            <g id="dialTicks"></g>
+            <circle class="arc-track" cx="160" cy="160" r="122"/>
+            <circle class="arc-prog" id="arcProg" cx="160" cy="160" r="122" stroke-dasharray="766.55" stroke-dashoffset="766.55"/>
+            <circle class="plate-inner" cx="160" cy="160" r="112"/>
+            <circle class="inner-guilloche" cx="160" cy="160" r="99"/>
+            <path class="crosshair" d="M160 53v8M160 259v8M53 160h8M259 160h8"/>
+          </svg>
+          <span class="dial-center">
+            <span class="dial-emblem" id="dialEmblem">
+              <svg class="ico"><use id="dialUse" href="#i-lock"/></svg>
+            </span>
+            <span class="dial-title" id="dTitle">Trascina qui</span>
+            <span class="dial-sub" id="dSub">file, archivi ZIP o intere cartelle</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="pick-row" id="pickEnc">
+        <label class="pill-btn" for="fFiles">
+          <svg class="ico"><use href="#i-file"/></svg>
+          <span>Aggiungi file</span>
+        </label>
+        <label class="pill-btn" for="fFolder">
+          <svg class="ico"><use href="#i-folder"/></svg>
+          <span>Aggiungi cartella</span>
+        </label>
+      </div>
+      <div class="pick-row" id="pickDec" hidden>
+        <label class="pill-btn" for="fDec">
+          <svg class="ico"><use href="#i-unlock"/></svg>
+          <span>Scegli archivio .aegiron</span>
+        </label>
+      </div>
+
+      <input type="file" id="fFiles" multiple>
+      <input type="file" id="fFolder" webkitdirectory directory multiple>
+      <input type="file" id="fDec" accept=".aegiron,application/octet-stream">
+      <input type="file" id="fKeyfile">
+
+      <div class="staging-box" id="stagingBox" hidden>
+        <div class="staging-head">
+          <strong id="stagingSum">0 elementi</strong>
+          <button class="text-act" id="btnClear" type="button">Svuota tutto</button>
+        </div>
+        <ul class="file-list" id="stagingList"></ul>
+      </div>
+    </section>
+
+    <section class="col-ctrl" aria-label="Credenziali e protezione">
+      <div>
+        <div class="sec-title">
+          <h2 id="ctrlHeading">Credenziali di protezione</h2>
+          <span id="ctrlSub">Elaborazione in memoria isolata</span>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="pw">Password</label>
+            <div class="mini-tools" id="genTools">
+              <button class="chip-act" id="btnGenToggle" type="button">
+                <svg class="ico"><use href="#i-dice"/></svg>
+                <span>Genera sicura</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="gen-drawer" id="genDrawer" hidden>
+            <div class="gen-bar">
+              <div class="gen-modes" role="group" aria-label="Tipo credenziale">
+                <button type="button" id="gmWords" aria-pressed="true">Frase (6 termini)</button>
+                <button type="button" id="gmChars" aria-pressed="false">Caratteri (28)</button>
+              </div>
+              <button type="button" class="chip-act" id="btnRegen" title="Genera nuova combinazione">
+                <svg class="ico"><use href="#i-dice"/></svg>
+                <span>Nuova</span>
+              </button>
+            </div>
+            <div class="gen-preview" id="genPreview"></div>
+            <div class="gen-actions">
+              <button type="button" class="chip-act" id="btnGenCopy">
+                <svg class="ico"><use href="#i-copy"/></svg>
+                <span id="copyLbl">Usa e copia</span>
+              </button>
+              <button type="button" class="chip-act" id="btnGenUse">
+                <svg class="ico"><use href="#i-check"/></svg>
+                <span>Applica</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="inp-wrap">
+            <input id="pw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="Almeno 10 caratteri consigliati">
+            <div class="inp-end">
+              <button class="eye-btn" type="button" data-eye="pw" aria-label="Mostra o nascondi password" title="Mostra / Nascondi">
+                <svg class="ico"><use href="#i-eye"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="meter-box" id="meterBox">
+            <div class="meter-bars" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="meter-caption">
+              <b id="meterLvl"></b>
+              <span id="meterHint"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" id="confirmField">
+          <div class="field-top">
+            <label for="pw2">Conferma password</label>
+            <span class="match-pill" id="matchPill" hidden></span>
+          </div>
+          <div class="inp-wrap">
+            <input id="pw2" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="Ripeti esattamente la password">
+            <div class="inp-end">
+              <button class="eye-btn" type="button" data-eye="pw2" aria-label="Mostra o nascondi conferma" title="Mostra / Nascondi">
+                <svg class="ico"><use href="#i-eye"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <details class="adv-box" id="advBox">
+          <summary>
+            <span class="adv-sum-left">
+              <svg class="ico"><use href="#i-sliders"/></svg>
+              <span>Opzioni di sicurezza avanzate</span>
+              <span class="adv-badge" id="advBadge" hidden>Attive</span>
+            </span>
+            <svg class="ico adv-chev"><use href="#i-chev"/></svg>
+          </summary>
+          <div class="adv-body">
+            <div>
+              <div class="adv-row-label">
+                <span>Secondo fattore con File Chiave (opzionale)</span>
+              </div>
+              <div class="keyfile-bar">
+                <div class="kf-pill" id="kfPill">
+                  <span class="kf-name" id="kfName">Nessun file chiave associato</span>
+                  <button class="rm-btn" id="btnKfClear" type="button" title="Rimuovi file chiave" hidden>
+                    <svg class="ico"><use href="#i-x"/></svg>
+                  </button>
+                </div>
+                <label class="chip-act" for="fKeyfile">
+                  <svg class="ico"><use href="#i-key"/></svg>
+                  <span>Seleziona</span>
+                </label>
+                <button class="chip-act" id="btnKfGen" type="button" title="Genera e scarica un nuovo file chiave casuale">
+                  <svg class="ico"><use href="#i-download"/></svg>
+                  <span>Crea nuovo</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="profBlock">
+              <div class="adv-row-label">
+                <span>Livello di protezione</span>
+              </div>
+              <div class="seg-3" role="group" aria-label="Livello di protezione">
+                <button type="button" data-prof="0" aria-pressed="false">Standard</button>
+                <button type="button" data-prof="1" aria-pressed="true">Rinforzata</button>
+                <button type="button" data-prof="2" aria-pressed="false">Massima</button>
+              </div>
+            </div>
+
+            <label class="chk-row" id="maskBlock">
+              <span>Offusca il nome del file generato su disco</span>
+              <input class="switch-inp" type="checkbox" id="chkMask">
+            </label>
+          </div>
+        </details>
+
+        <button class="cta-btn" id="btnGo" type="button">
+          <svg class="ico"><use id="goUse" href="#i-lock"/></svg>
+          <span id="goLbl">Cifra e scarica archivio</span>
+        </button>
+
+        <div class="status-banner" id="statusBox" role="status" hidden>
+          <svg class="ico st-ico"><use id="stUse" href="#i-shield-ok"/></svg>
+          <div class="status-body">
+            <b id="stTitle"></b>
+            <span id="stText"></span>
+            <div id="stActWrap" hidden>
+              <button type="button" class="st-act" id="stActBtn"></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vault-out" id="vaultOut" hidden>
+          <div class="vault-out-head">
+            <span class="verified-tag">
+              <svg class="ico"><use href="#i-shield-ok"/></svg>
+              <span>Integrità verificata</span>
+            </span>
+            <span class="wipe-timer" id="wipeTimer" title="Pulizia automatica della memoria per inattività"></span>
+          </div>
+          <div class="filter-wrap" id="filterWrap" hidden>
+            <input type="search" id="resFilter" placeholder="Filtra file estratti…" autocomplete="off">
+          </div>
+          <ul class="file-list" id="resList"></ul>
+          <div class="vault-out-foot">
+            <button class="zip-btn" id="btnZip" type="button">
+              <svg class="ico"><use href="#i-zip"/></svg>
+              <span id="zipLbl">Scarica tutto in formato ZIP</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footbar">
+    <span class="foot-warn">
+      <svg class="ico"><use href="#i-alert"/></svg>
+      <span>Senza password (ed eventuale file chiave) il recupero dei dati è impossibile.</span>
+    </span>
+    <span>Scorciatoia rapida: Ctrl + Invio</span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  const SIG = new Uint8Array([65, 69, 71, 73, 82, 79, 78, 49]);
+  const P_LEVELS = [900000, 1400000, 2400000];
+  const SLICE_SZ = 4 * 1024 * 1024;
+  const H1_LEN = 50, H2_LEN = 176, TAG_LEN = 16;
+  const ENC = new TextEncoder(), DEC = new TextDecoder();
+  const D_WRAP = ENC.encode('AEG-W2'), D_AUTH = ENC.encode('AEG-A2'), D_BLK = ENC.encode('AEG-B2');
+
+  const yieldTurn = (() => {
+    if (typeof MessageChannel !== 'undefined') {
+      const ch = new MessageChannel();
+      const q = [];
+      ch.port1.onmessage = () => { const fn = q.shift(); if (fn) fn(); };
+      return () => new Promise(r => { q.push(r); ch.port2.postMessage(0); });
+    }
+    return () => new Promise(r => setTimeout(r, 0));
+  })();
+
+  function wipe(b) {
+    if (!b) return;
+    if (b instanceof ArrayBuffer) new Uint8Array(b).fill(0);
+    else if (ArrayBuffer.isView(b)) new Uint8Array(b.buffer, b.byteOffset, b.byteLength).fill(0);
+  }
+
+  function csprng(n) {
+    const out = new Uint8Array(n);
+    for (let i = 0; i < n; i += 65536) {
+      crypto.getRandomValues(out.subarray(i, Math.min(n, i + 65536)));
+    }
+    return out;
+  }
+
+  function ctEqual(a, b) {
+    if (a.byteLength !== b.byteLength) return false;
+    let d = 0;
+    for (let i = 0; i < a.byteLength; i++) d |= a[i] ^ b[i];
+    return d === 0;
+  }
+
+  function setU64(dv, off, n) {
+    dv.setUint32(off, Math.floor(n / 4294967296), false);
+    dv.setUint32(off + 4, n >>> 0, false);
+  }
+
+  function hexOf(u8) {
+    let s = '';
+    for (let i = 0; i < u8.length; i++) s += u8[i].toString(16).padStart(2, '0');
+    return s;
+  }
+
+  async function hmac512(keyBytes, dataBytes) {
+    const k = await crypto.subtle.importKey('raw', keyBytes.slice(), { name: 'HMAC', hash: 'SHA-512' }, false, ['sign']);
+    return new Uint8Array(await crypto.subtle.sign('HMAC', k, dataBytes));
+  }
+
+  async function digestBlob(blob, alg = 'SHA-256') {
+    const step = SLICE_SZ;
+    const total = Math.max(1, Math.ceil(blob.size / step));
+    const hLen = alg === 'SHA-512' ? 64 : 32;
+    const hashes = new Uint8Array(total * hLen + 8);
+    for (let i = 0; i < total; i++) {
+      const buf = await blob.slice(i * step, (i + 1) * step).arrayBuffer();
+      const d = new Uint8Array(await crypto.subtle.digest(alg, buf));
+      hashes.set(d, i * hLen);
+      wipe(buf);
+    }
+    setU64(new DataView(hashes.buffer), total * hLen, blob.size);
+    const final = new Uint8Array(await crypto.subtle.digest(alg, hashes));
+    wipe(hashes);
+    return final;
+  }
+
+  async function deriveV2Roots(pw, keyfile, salt64, cost) {
+    const pwBytes = ENC.encode(pw.normalize('NFKC'));
+    let kfDigest = new Uint8Array(64);
+    if (keyfile) kfDigest = await digestBlob(keyfile, 'SHA-512');
+    const mixIn = new Uint8Array(1 + 64 + 4 + pwBytes.byteLength);
+    mixIn[0] = keyfile ? 1 : 0;
+    mixIn.set(kfDigest, 1);
+    new DataView(mixIn.buffer).setUint32(65, pwBytes.byteLength, false);
+    mixIn.set(pwBytes, 69);
+
+    let cred = null, rootBits = null;
+    try {
+      cred = await hmac512(salt64.slice(0, 32), mixIn);
+      const base = await crypto.subtle.importKey('raw', cred, 'PBKDF2', false, ['deriveBits']);
+      rootBits = new Uint8Array(await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', hash: 'SHA-512', salt: salt64.slice(), iterations: cost },
+        base,
+        512
+      ));
+      const hkdf = await crypto.subtle.importKey('raw', rootBits, 'HKDF', false, ['deriveBits']);
+      const wrapRaw = new Uint8Array(await crypto.subtle.deriveBits(
+        { name: 'HKDF', hash: 'SHA-512', salt: salt64.slice(0, 32), info: D_WRAP },
+        hkdf,
+        256
+      ));
+      const authRoot = new Uint8Array(await crypto.subtle.deriveBits(
+        { name: 'HKDF', hash: 'SHA-512', salt: salt64.slice(32, 64), info: D_AUTH },
+        hkdf,
+        256
+      ));
+      const wrapKey = await crypto.subtle.importKey('raw', wrapRaw, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+      wipe(wrapRaw);
+      return { wrapKey, authRoot };
+    } finally {
+      wipe(pwBytes);
+      wipe(kfDigest);
+      wipe(mixIn);
+      wipe(cred);
+      wipe(rootBits);
+    }
+  }
+
+  async function chunkKeyV2(dmkHkdf, salt32, idx) {
+    const info = new Uint8Array(D_BLK.byteLength + 8);
+    info.set(D_BLK, 0);
+    setU64(new DataView(info.buffer), D_BLK.byteLength, idx);
+    const mat = new Uint8Array(await crypto.subtle.deriveBits(
+      { name: 'HKDF', hash: 'SHA-512', salt: salt32, info },
+      dmkHkdf,
+      352
+    ));
+    try {
+      const key = await crypto.subtle.importKey('raw', mat.slice(0, 32), { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+      const iv = mat.slice(32, 44);
+      return { key, iv };
+    } finally {
+      wipe(mat);
+    }
+  }
+
+  function aadV2(hdr, idx, last) {
+    const a = new Uint8Array(H2_LEN + 9);
+    a.set(hdr, 0);
+    setU64(new DataView(a.buffer), H2_LEN, idx);
+    a[H2_LEN + 8] = last ? 1 : 0;
+    return a;
+  }
+
+  async function encryptArchive(entries, pw, opts, onProgress) {
+    const cost = P_LEVELS[opts.level] || P_LEVELS[1];
+    const keyfile = opts.keyfile || null;
+    const filesMeta = [];
+    for (let i = 0; i < entries.length; i++) {
+      onProgress && onProgress((i / Math.max(1, entries.length)) * 0.12, 'Analisi integrità…');
+      await yieldTurn();
+      const dg = await digestBlob(entries[i].file, 'SHA-256');
+      filesMeta.push({
+        path: entries[i].path,
+        size: entries[i].file.size,
+        type: safeMime(entries[i].file.type),
+        mtime: entries[i].file.lastModified || 0,
+        h: hexOf(dg)
+      });
+      wipe(dg);
+    }
+
+    const mb = ENC.encode(JSON.stringify({ v: 2, files: filesMeta }));
+    const lenBuf = new Uint8Array(4);
+    new DataView(lenBuf.buffer).setUint32(0, mb.byteLength, false);
+
+    const r2 = csprng(2);
+    const padLen = 1024 + (((r2[0] << 8) | r2[1]) & 0x3FFF);
+    const padHdr = new Uint8Array(2);
+    new DataView(padHdr.buffer).setUint16(0, padLen, false);
+    const padBytes = csprng(padLen);
+
+    const plain = new Blob([lenBuf, mb, padHdr, padBytes, ...entries.map(e => e.file)]);
+    const salt64 = csprng(64);
+    const wrapIv = csprng(12);
+    const dmk = csprng(32);
+
+    const hdr = new Uint8Array(H2_LEN);
+    hdr.set(SIG, 0);
+    hdr[8] = 2;
+    hdr[9] = keyfile ? 1 : 0;
+    const hdv = new DataView(hdr.buffer);
+    hdv.setUint32(10, cost, false);
+    hdv.setUint32(14, SLICE_SZ, false);
+    hdr.set(salt64, 18);
+    hdr.set(wrapIv, 82);
+
+    onProgress && onProgress(0.14, 'Derivazione credenziali…');
+    await yieldTurn();
+
+    let authRoot = null, commitKey = null, commitFull = null;
+    try {
+      const roots = await deriveV2Roots(pw, keyfile, salt64, cost);
+      authRoot = roots.authRoot;
+      const wrapped = new Uint8Array(await crypto.subtle.encrypt(
+        { name: 'AES-GCM', iv: wrapIv, additionalData: hdr.slice(0, 94), tagLength: 128 },
+        roots.wrapKey,
+        dmk
+      ));
+      hdr.set(wrapped, 94);
+      commitKey = await hmac512(authRoot, dmk);
+      commitFull = await hmac512(commitKey.slice(0, 32), hdr.slice(0, 142));
+      hdr.set(commitFull.subarray(0, 32), 142);
+
+      const dmkHkdf = await crypto.subtle.importKey('raw', dmk, 'HKDF', false, ['deriveBits']);
+      wipe(dmk);
+      wipe(padBytes);
+
+      const salt32 = salt64.slice(0, 32);
+      const total = Math.max(1, Math.ceil(plain.size / SLICE_SZ));
+      const parts = [hdr];
+      for (let i = 0; i < total; i++) {
+        const buf = await plain.slice(i * SLICE_SZ, (i + 1) * SLICE_SZ).arrayBuffer();
+        const { key, iv } = await chunkKeyV2(dmkHkdf, salt32, i);
+        const ct = await crypto.subtle.encrypt(
+          { name: 'AES-GCM', iv, additionalData: aadV2(hdr, i, i === total - 1), tagLength: 128 },
+          key,
+          buf
+        );
+        wipe(buf);
+        wipe(iv);
+        parts.push(new Uint8Array(ct));
+        onProgress && onProgress(0.18 + ((i + 1) / total) * 0.82, 'Protezione dati… ' + (i + 1) + '/' + total);
+        if ((i & 1) === 0) await yieldTurn();
+      }
+      return new Blob(parts, { type: 'application/octet-stream' });
+    } finally {
+      wipe(dmk);
+      wipe(padBytes);
+      wipe(authRoot);
+      wipe(commitKey);
+      wipe(commitFull);
+    }
+  }
+
+  function safeMime(t) {
+    return typeof t === 'string' && /^[a-z0-9!#$&^_.+-]+\/[a-z0-9!#$&^_.+-]+$/i.test(t)
+      ? t
+      : 'application/octet-stream';
+  }
+
+  function sanitizePaths(rawList) {
+    const used = new Set();
+    const RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\..*)?$/i;
+    return rawList.map((item, idx) => {
+      const cleanSegs = String(item.path || '')
+        .replace(/[\u0000-\u001F\u007F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '')
+        .replace(/\\/g, '/')
+        .split('/')
+        .map(seg => {
+          let s = seg.replace(/[<>:"|?*]/g, '_').replace(/^[\s.]+|[\s.]+$/g, '');
+          if (RESERVED.test(s)) s = '_' + s;
+          return s;
+        })
+        .filter(s => s && s !== '.' && s !== '..');
+
+      let base = cleanSegs.join('/') || ('elemento_' + (idx + 1));
+      let candidate = base, n = 2;
+      while (used.has(candidate.toLowerCase())) {
+        const dot = base.lastIndexOf('.');
+        const slash = base.lastIndexOf('/');
+        if (dot > slash + 1) candidate = base.slice(0, dot) + ' (' + n + ')' + base.slice(dot);
+        else candidate = base + ' (' + n + ')';
+        n++;
+      }
+      used.add(candidate.toLowerCase());
+      return { path: candidate, blob: item.blob, mtime: item.mtime || 0 };
+    });
+  }
+
+  async function decryptV1(blob, pw, onProgress) {
+    if (blob.size < H1_LEN + TAG_LEN + 1) throw new Error('FORMAT');
+    const hdr = new Uint8Array(await blob.slice(0, H1_LEN).arrayBuffer());
+    const dv = new DataView(hdr.buffer);
+    const iter = dv.getUint32(10, false), chunk = dv.getUint32(14, false);
+    if (iter < 100000 || iter > 20000000 || chunk < 65536 || chunk > 67108864) throw new Error('FORMAT');
+    const salt = hdr.slice(18, 50);
+
+    const body = blob.size - H1_LEN, enc = chunk + TAG_LEN;
+    const total = Math.ceil(body / enc);
+    if (total < 1 || body - (total - 1) * enc <= TAG_LEN) throw new Error('FORMAT');
+
+    onProgress && onProgress(0.05, 'Derivazione credenziali…');
+    await yieldTurn();
+
+    const pwBytes = ENC.encode(pw.normalize('NFKC'));
+    let bits = null;
+    try {
+      const base = await crypto.subtle.importKey('raw', pwBytes, 'PBKDF2', false, ['deriveBits']);
+      bits = new Uint8Array(await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-512', salt, iterations: iter }, base, 512));
+      const master = await crypto.subtle.importKey('raw', bits, 'HKDF', false, ['deriveBits']);
+      wipe(bits);
+
+      const parts = [];
+      for (let i = 0; i < total; i++) {
+        const start = H1_LEN + i * enc;
+        const buf = await blob.slice(start, Math.min(start + enc, blob.size)).arrayBuffer();
+        const info = ENC.encode('AEGIRON-1/chunk/' + i);
+        const km = new Uint8Array(await crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info }, master, 352));
+        const key = await crypto.subtle.importKey('raw', km.slice(0, 32), { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+        const iv = km.slice(32, 44);
+        wipe(km);
+
+        const aad = new Uint8Array(H1_LEN + 5);
+        aad.set(hdr, 0);
+        new DataView(aad.buffer).setUint32(H1_LEN, i, false);
+        aad[H1_LEN + 4] = i === total - 1 ? 1 : 0;
+
+        let pt;
+        try {
+          pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv, additionalData: aad, tagLength: 128 }, key, buf);
+        } catch (_) {
+          throw new Error('AUTH');
+        } finally {
+          wipe(iv);
+          wipe(buf);
+        }
+        parts.push(new Uint8Array(pt));
+        onProgress && onProgress(0.15 + ((i + 1) / total) * 0.85, 'Apertura archivio… ' + (i + 1) + '/' + total);
+        if ((i & 1) === 0) await yieldTurn();
+      }
+
+      const plain = new Blob(parts);
+      if (plain.size < 4) throw new Error('FORMAT');
+      const mlen = new DataView(await plain.slice(0, 4).arrayBuffer()).getUint32(0, false);
+      if (mlen > 33554432 || mlen > plain.size - 4) throw new Error('FORMAT');
+      let manifest;
+      try {
+        manifest = JSON.parse(DEC.decode(await plain.slice(4, 4 + mlen).arrayBuffer()));
+      } catch (_) {
+        throw new Error('FORMAT');
+      }
+      if (!manifest || !Array.isArray(manifest.files)) throw new Error('FORMAT');
+      let off = 4 + mlen;
+      const rawOut = [];
+      for (const f of manifest.files) {
+        if (!Number.isSafeInteger(f.size) || f.size < 0 || off + f.size > plain.size) throw new Error('FORMAT');
+        rawOut.push({ path: f.path, blob: plain.slice(off, off + f.size, safeMime(f.type)), mtime: f.mtime || 0 });
+        off += f.size;
+      }
+      if (off !== plain.size) throw new Error('FORMAT');
+      return sanitizePaths(rawOut);
+    } finally {
+      wipe(pwBytes);
+      wipe(bits);
+    }
+  }
+
+  async function decryptV2(blob, pw, keyfile, onProgress) {
+    if (blob.size < H2_LEN + TAG_LEN + 1) throw new Error('FORMAT');
+    const hdr = new Uint8Array(await blob.slice(0, H2_LEN).arrayBuffer());
+    const flags = hdr[9];
+    if ((flags & ~1) !== 0 || hdr[174] !== 0 || hdr[175] !== 0) throw new Error('FORMAT');
+    const reqKf = (flags & 1) !== 0;
+    if (reqKf && !keyfile) throw new Error('KEYFILE_REQ');
+    if (!reqKf && keyfile) throw new Error('KEYFILE_UNEXP');
+
+    const dv = new DataView(hdr.buffer);
+    const cost = dv.getUint32(10, false), chunk = dv.getUint32(14, false);
+    if (cost < 400000 || cost > 30000000 || chunk < 65536 || chunk > 67108864) throw new Error('FORMAT');
+
+    const body = blob.size - H2_LEN, enc = chunk + TAG_LEN;
+    const total = Math.ceil(body / enc);
+    if (total < 1 || body - (total - 1) * enc <= TAG_LEN) throw new Error('FORMAT');
+
+    const salt64 = hdr.slice(18, 82);
+    const wrapIv = hdr.slice(82, 94);
+    const wrappedMaster = hdr.slice(94, 142);
+    const storedCommit = hdr.slice(142, 174);
+
+    onProgress && onProgress(0.06, 'Derivazione credenziali…');
+    await yieldTurn();
+
+    let authRoot = null, dmk = null, commitKey = null, calcCommit = null;
+    try {
+      const roots = await deriveV2Roots(pw, keyfile, salt64, cost);
+      authRoot = roots.authRoot;
+      try {
+        dmk = new Uint8Array(await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: wrapIv, additionalData: hdr.slice(0, 94), tagLength: 128 },
+          roots.wrapKey,
+          wrappedMaster
+        ));
+      } catch (_) {
+        throw new Error('AUTH');
+      }
+
+      commitKey = await hmac512(authRoot, dmk);
+      calcCommit = await hmac512(commitKey.slice(0, 32), hdr.slice(0, 142));
+      if (!ctEqual(calcCommit.subarray(0, 32), storedCommit)) throw new Error('AUTH');
+
+      const dmkHkdf = await crypto.subtle.importKey('raw', dmk, 'HKDF', false, ['deriveBits']);
+      wipe(dmk);
+
+      const salt32 = salt64.slice(0, 32);
+      const parts = [];
+      for (let i = 0; i < total; i++) {
+        const start = H2_LEN + i * enc;
+        const buf = await blob.slice(start, Math.min(start + enc, blob.size)).arrayBuffer();
+        const { key, iv } = await chunkKeyV2(dmkHkdf, salt32, i);
+        let pt;
+        try {
+          pt = await crypto.subtle.decrypt(
+            { name: 'AES-GCM', iv, additionalData: aadV2(hdr, i, i === total - 1), tagLength: 128 },
+            key,
+            buf
+          );
+        } catch (_) {
+          throw new Error('AUTH');
+        } finally {
+          wipe(iv);
+          wipe(buf);
+        }
+        parts.push(new Uint8Array(pt));
+        onProgress && onProgress(0.14 + ((i + 1) / total) * 0.74, 'Decifratura dati… ' + (i + 1) + '/' + total);
+        if ((i & 1) === 0) await yieldTurn();
+      }
+
+      const plain = new Blob(parts);
+      if (plain.size < 6) throw new Error('FORMAT');
+      const mlen = new DataView(await plain.slice(0, 4).arrayBuffer()).getUint32(0, false);
+      if (mlen > 33554432 || 6 + mlen > plain.size) throw new Error('FORMAT');
+      let manifest;
+      try {
+        manifest = JSON.parse(DEC.decode(await plain.slice(4, 4 + mlen).arrayBuffer()));
+      } catch (_) {
+        throw new Error('FORMAT');
+      }
+      if (!manifest || !Array.isArray(manifest.files)) throw new Error('FORMAT');
+
+      const padLen = new DataView(await plain.slice(4 + mlen, 6 + mlen).arrayBuffer()).getUint16(0, false);
+      let off = 6 + mlen + padLen;
+      if (off > plain.size) throw new Error('FORMAT');
+
+      const rawOut = [];
+      for (let i = 0; i < manifest.files.length; i++) {
+        const f = manifest.files[i];
+        if (!Number.isSafeInteger(f.size) || f.size < 0 || off + f.size > plain.size) throw new Error('FORMAT');
+        const fBlob = plain.slice(off, off + f.size, safeMime(f.type));
+        off += f.size;
+        if (typeof f.h === 'string' && f.h.length === 64) {
+          onProgress && onProgress(0.88 + ((i + 1) / Math.max(1, manifest.files.length)) * 0.12, 'Controllo integrità…');
+          const dg = await digestBlob(fBlob, 'SHA-256');
+          const ok = ctEqual(ENC.encode(hexOf(dg)), ENC.encode(f.h.toLowerCase()));
+          wipe(dg);
+          if (!ok) throw new Error('AUTH');
+        }
+        rawOut.push({ path: f.path, blob: fBlob, mtime: f.mtime || 0 });
+      }
+      if (off !== plain.size) throw new Error('FORMAT');
+      return sanitizePaths(rawOut);
+    } finally {
+      wipe(authRoot);
+      wipe(dmk);
+      wipe(commitKey);
+      wipe(calcCommit);
+    }
+  }
+
+  async function inspectArchiveHeader(blob) {
+    if (!blob || blob.size < H1_LEN) return { valid: false };
+    const probe = new Uint8Array(await blob.slice(0, Math.min(H2_LEN, blob.size)).arrayBuffer());
+    for (let i = 0; i < 8; i++) if (probe[i] !== SIG[i]) return { valid: false };
+    const ver = probe[8];
+    if (ver === 1) return { valid: true, ver: 1, needsKeyfile: false };
+    if (ver === 2 && blob.size >= H2_LEN + TAG_LEN + 1) {
+      return { valid: true, ver: 2, needsKeyfile: (probe[9] & 1) !== 0 };
+    }
+    return { valid: false, unsupported: ver > 2 };
+  }
+
+  async function decryptArchive(blob, pw, keyfile, onProgress) {
+    if (blob.size < H1_LEN + TAG_LEN + 1) throw new Error('FORMAT');
+    const magicProbe = new Uint8Array(await blob.slice(0, 10).arrayBuffer());
+    for (let i = 0; i < 8; i++) if (magicProbe[i] !== SIG[i]) throw new Error('FORMAT');
+    const ver = magicProbe[8];
+    if (ver === 1) {
+      if (keyfile) throw new Error('KEYFILE_UNEXP');
+      return decryptV1(blob, pw, onProgress);
+    }
+    if (ver === 2) return decryptV2(blob, pw, keyfile, onProgress);
+    throw new Error('VERSION');
+  }
+
+  const CRC_TAB = (() => {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+
+  async function crc32Blob(blob) {
+    let c = 0xFFFFFFFF;
+    for (let off = 0; off < blob.size; off += SLICE_SZ) {
+      const buf = await blob.slice(off, off + SLICE_SZ).arrayBuffer();
+      const u8 = new Uint8Array(buf);
+      for (let i = 0; i < u8.length; i++) c = CRC_TAB[(c ^ u8[i]) & 0xFF] ^ (c >>> 8);
+      wipe(buf);
+    }
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  async function makeZip(items) {
+    const parts = [], central = [];
+    let offset = 0;
+    for (const it of items) {
+      const len = it.blob.size;
+      if (len > 0xFFFFFFFF || offset > 0xFFFFFFFF) throw new Error('ZIP_LIMIT');
+      const crc = await crc32Blob(it.blob);
+      const name = ENC.encode(it.path);
+      const d = new Date(it.mtime || Date.now());
+      const dosTime = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+      const dosDate = ((Math.max(d.getFullYear(), 1980) - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+
+      const lh = new DataView(new ArrayBuffer(30));
+      lh.setUint32(0, 0x04034b50, true);
+      lh.setUint16(4, 20, true);
+      lh.setUint16(6, 0x0800, true);
+      lh.setUint16(10, dosTime, true);
+      lh.setUint16(12, dosDate, true);
+      lh.setUint32(14, crc, true);
+      lh.setUint32(18, len, true);
+      lh.setUint32(22, len, true);
+      lh.setUint16(26, name.length, true);
+      parts.push(lh.buffer, name, it.blob);
+
+      const ch = new DataView(new ArrayBuffer(46));
+      ch.setUint32(0, 0x02014b50, true);
+      ch.setUint16(4, 20, true);
+      ch.setUint16(6, 20, true);
+      ch.setUint16(8, 0x0800, true);
+      ch.setUint16(12, dosTime, true);
+      ch.setUint16(14, dosDate, true);
+      ch.setUint32(16, crc, true);
+      ch.setUint32(20, len, true);
+      ch.setUint32(24, len, true);
+      ch.setUint16(28, name.length, true);
+      ch.setUint32(42, offset, true);
+      central.push(ch.buffer, name);
+
+      offset += 30 + name.length + len;
+      await yieldTurn();
+    }
+    const cdSize = central.reduce((s, b) => s + b.byteLength, 0);
+    const eocd = new DataView(new ArrayBuffer(22));
+    eocd.setUint32(0, 0x06054b50, true);
+    eocd.setUint16(8, items.length, true);
+    eocd.setUint16(10, items.length, true);
+    eocd.setUint32(12, cdSize, true);
+    eocd.setUint32(16, offset, true);
+    return new Blob([...parts, ...central, eocd.buffer], { type: 'application/zip' });
+  }
+
+  const $ = s => document.querySelector(s);
+  const fmtSize = n => {
+    if (n < 1024) return n + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1).replace('.', ',') + ' KB';
+    if (n < 1073741824) return (n / 1048576).toFixed(1).replace('.', ',') + ' MB';
+    return (n / 1073741824).toFixed(2).replace('.', ',') + ' GB';
+  };
+
+  const NTICKS = 96, CIRC = 2 * Math.PI * 122;
+  const tickEls = [];
+  (() => {
+    const g = $('#dialTicks'), NS = 'http://www.w3.org/2000/svg';
+    for (let i = 0; i < NTICKS; i++) {
+      const major = i % 8 === 0;
+      const a = (i / NTICKS) * Math.PI * 2;
+      const s = Math.sin(a), c = -Math.cos(a);
+      const r1 = major ? 131 : 134, r2 = 142;
+      const line = document.createElementNS(NS, 'line');
+      line.setAttribute('class', major ? 'tick major' : 'tick');
+      line.setAttribute('x1', (160 + r1 * s).toFixed(2));
+      line.setAttribute('y1', (160 + r1 * c).toFixed(2));
+      line.setAttribute('x2', (160 + r2 * s).toFixed(2));
+      line.setAttribute('y2', (160 + r2 * c).toFixed(2));
+      g.appendChild(line);
+      tickEls.push(line);
+    }
+  })();
+
+  function setProgressVisual(p) {
+    const clamped = Math.max(0, Math.min(1, p));
+    const lit = Math.round(clamped * NTICKS);
+    for (let i = 0; i < NTICKS; i++) tickEls[i].classList.toggle('on', i < lit);
+    $('#arcProg').style.strokeDashoffset = (CIRC * (1 - clamped)).toFixed(2);
+  }
+
+  function setDial(state, title, sub, iconHref) {
+    $('#dial').dataset.state = state;
+    $('#dTitle').textContent = title;
+    $('#dSub').textContent = sub;
+    $('#dialUse').setAttribute('href', iconHref);
+  }
+
+  let mode = 'enc';
+  let staged = [];
+  let decFile = null;
+  let decItems = null;
+  let decBase = 'archivio_estratto';
+  let keyfileBlob = null;
+  let protLevel = 1;
+  let busy = false;
+  const activeUrls = new Set();
+  let wipeDeadline = 0;
+  let wipeInterval = null;
+
+  function registerUrl(url) {
+    activeUrls.add(url);
+    setTimeout(() => {
+      if (activeUrls.has(url)) {
+        URL.revokeObjectURL(url);
+        activeUrls.delete(url);
+      }
+    }, 90000);
+  }
+
+  function revokeAllUrls() {
+    for (const u of activeUrls) URL.revokeObjectURL(u);
+    activeUrls.clear();
+  }
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    registerUrl(url);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  const THEMES = [
+    { id: 'auto', lbl: 'Auto', ico: '#i-auto' },
+    { id: 'dark', lbl: 'Scuro', ico: '#i-moon' },
+    { id: 'light', lbl: 'Chiaro', ico: '#i-sun' }
+  ];
+  let themeIdx = 0;
+  $('#btnTheme').addEventListener('click', () => {
+    themeIdx = (themeIdx + 1) % THEMES.length;
+    const t = THEMES[themeIdx];
+    document.documentElement.dataset.theme = t.id;
+    $('#themeUse').setAttribute('href', t.ico);
+    $('#themeLbl').textContent = t.lbl;
+  });
+
+  function stopWipeTimer() {
+    if (wipeInterval) { clearInterval(wipeInterval); wipeInterval = null; }
+    wipeDeadline = 0;
+    $('#wipeTimer').textContent = '';
+  }
+
+  function touchWipeTimer() {
+    if (!decItems) return;
+    wipeDeadline = Date.now() + 180000;
+    updateWipeLabel();
+    if (!wipeInterval) {
+      wipeInterval = setInterval(() => {
+        if (Date.now() >= wipeDeadline) {
+          fullMemoryWipe(true);
+        } else {
+          updateWipeLabel();
+        }
+      }, 1000);
+    }
+  }
+
+  function updateWipeLabel() {
+    const rem = Math.max(0, Math.ceil((wipeDeadline - Date.now()) / 1000));
+    const mm = String(Math.floor(rem / 60)).padStart(2, '0');
+    const ss = String(rem % 60).padStart(2, '0');
+    $('#wipeTimer').textContent = 'Auto-pulizia ' + mm + ':' + ss;
+  }
+
+  ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, () => {
+    if (decItems && !busy) touchWipeTimer();
+  }, { passive: true }));
+
+  function fullMemoryWipe(fromAuto = false) {
+    if (busy) return;
+    revokeAllUrls();
+    stopWipeTimer();
+    staged = [];
+    decFile = null;
+    decItems = null;
+    keyfileBlob = null;
+    $('#pw').value = '';
+    $('#pw2').value = '';
+    $('#pw').type = 'password';
+    $('#pw2').type = 'password';
+    document.querySelectorAll('.eye-btn use').forEach(u => u.setAttribute('href', '#i-eye'));
+    $('#resFilter').value = '';
+    $('#resList').textContent = '';
+    $('#vaultOut').hidden = true;
+    $('#genDrawer').hidden = true;
+    $('#genPreview').textContent = '';
+    currentCandidate = '';
+    updateKeyfileUi();
+    updateStrengthUi();
+    updateMatchUi();
+    renderStaging();
+    refreshIdleDial();
+    if (fromAuto) {
+      showStatus('warn', 'Sessione ripulita per inattività.', 'I dati decifrati e le credenziali in memoria sono stati rimossi.');
+    } else {
+      showStatus('ok', 'Memoria ripulita.', 'Credenziali, chiavi temporanee e riferimenti locali azzerati.');
+    }
+  }
+
+  $('#btnWipe').addEventListener('click', () => fullMemoryWipe(false));
+  window.addEventListener('pagehide', () => revokeAllUrls());
+
+  function showStatus(kind, title, text, actLabel, actFn) {
+    const box = $('#statusBox');
+    box.className = 'status-banner ' + kind;
+    $('#stUse').setAttribute('href', kind === 'ok' ? '#i-shield-ok' : '#i-alert');
+    $('#stTitle').textContent = title;
+    $('#stText').textContent = text || '';
+    const aw = $('#stActWrap'), ab = $('#stActBtn');
+    if (actLabel && actFn) {
+      ab.textContent = actLabel;
+      ab.onclick = actFn;
+      aw.hidden = false;
+    } else {
+      aw.hidden = true;
+      ab.onclick = null;
+    }
+    box.hidden = false;
+  }
+
+  function hideStatus() {
+    $('#statusBox').hidden = true;
+  }
+
+  function refreshIdleDial() {
+    setProgressVisual(0);
+    if (mode === 'enc') {
+      if (!staged.length) {
+        setDial('idle', 'Trascina qui', 'file, archivi ZIP o intere cartelle', '#i-lock');
+      } else {
+        const tot = staged.reduce((s, e) => s + e.file.size, 0);
+        const lbl = staged.length === 1 ? '1 elemento' : staged.length + ' elementi';
+        setDial('ready', lbl, fmtSize(tot) + ' pronti da proteggere', '#i-lock');
+      }
+    } else {
+      if (!decFile) {
+        setDial('idle', 'Trascina qui', 'un archivio protetto .aegiron', '#i-unlock');
+      } else {
+        setDial('ready', decFile.name, fmtSize(decFile.size) + ' selezionati', '#i-unlock');
+      }
+    }
+  }
+
+  function setMode(m) {
+    mode = m;
+    const isEnc = m === 'enc';
+    $('#mEnc').setAttribute('aria-pressed', String(isEnc));
+    $('#mDec').setAttribute('aria-pressed', String(!isEnc));
+    $('#pickEnc').hidden = !isEnc;
+    $('#pickDec').hidden = isEnc;
+    $('#meterBox').hidden = !isEnc;
+    $('#confirmField').hidden = !isEnc;
+    $('#genTools').hidden = !isEnc;
+    if (!isEnc) $('#genDrawer').hidden = true;
+    $('#profBlock').hidden = !isEnc;
+    $('#maskBlock').hidden = !isEnc;
+    $('#ctrlHeading').textContent = isEnc ? 'Credenziali di protezione' : 'Sblocco archivio';
+    $('#pw').placeholder = isEnc ? 'Almeno 10 caratteri consigliati' : 'Inserisci la password dell’archivio';
+    $('#goUse').setAttribute('href', isEnc ? '#i-lock' : '#i-unlock');
+    $('#goLbl').textContent = isEnc ? 'Cifra e scarica archivio' : 'Verifica e decifra archivio';
+    $('#stagingBox').hidden = !isEnc || !staged.length;
+    if (isEnc) {
+      $('#vaultOut').hidden = true;
+      stopWipeTimer();
+    }
+    updateAdvBadge();
+    hideStatus();
+    refreshIdleDial();
+  }
+
+  $('#mEnc').addEventListener('click', () => !busy && setMode('enc'));
+  $('#mDec').addEventListener('click', () => !busy && setMode('dec'));
+  $('#dial').addEventListener('click', () => {
+    if (busy) return;
+    (mode === 'enc' ? $('#fFiles') : $('#fDec')).click();
+  });
+
+  document.querySelectorAll('.eye-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const inp = document.getElementById(btn.dataset.eye);
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      btn.querySelector('use').setAttribute('href', show ? '#i-eye-off' : '#i-eye');
+    });
+  });
+
+  const M_COLORS = ['', '#dc2626', '#ea580c', '#d97706', '#16a34a', '#059669'];
+  const M_LABELS = ['', 'Insufficiente', 'Debole', 'Discreta', 'Solida', 'Eccellente'];
+
+  function evaluateSecret(p) {
+    if (!p) return { lvl: 0, hint: '' };
+    let pool = 0;
+    if (/[a-z]/.test(p)) pool += 26;
+    if (/[A-Z]/.test(p)) pool += 26;
+    if (/\d/.test(p)) pool += 10;
+    if (/[^A-Za-z0-9\s]/.test(p)) pool += 32;
+    if (/\s/.test(p)) pool += 4;
+    if (/[^\x00-\x7F]/.test(p)) pool += 30;
+
+    const uniqueRatio = new Set(p).size / p.length;
+    let bits = p.length * Math.log2(Math.max(2, pool)) * (0.55 + 0.45 * uniqueRatio);
+
+    if (/(.)\1{2,}/.test(p)) bits -= 12;
+    if (/(?:0123|1234|2345|3456|4567|5678|6789|abcd|bcde|qwerty|asdf|zxcv|password|admin|welcome|qwertyui)/i.test(p)) {
+      bits -= 22;
+    }
+
+    if (p.length < 8) return { lvl: 1, hint: 'Minimo 8 caratteri richiesti.' };
+    if (bits < 42) return { lvl: 2, hint: 'Evita sequenze o parole comuni; allunga la frase.' };
+    if (bits < 60) return { lvl: 3, hint: 'Aggiungi parole o simboli per maggiore margine.' };
+    if (bits < 82) return { lvl: 4, hint: 'Buon margine di sicurezza.' };
+    return { lvl: 5, hint: 'Elevata resistenza contro tentativi automatizzati.' };
+  }
+
+  function updateStrengthUi() {
+    const p = $('#pw').value;
+    const { lvl, hint } = evaluateSecret(p);
+    document.querySelectorAll('.meter-bars i').forEach((bar, i) => {
+      bar.style.background = i < lvl ? M_COLORS[lvl] : '';
+    });
+    const lblEl = $('#meterLvl');
+    lblEl.textContent = lvl ? M_LABELS[lvl] : '';
+    lblEl.style.color = lvl ? M_COLORS[lvl] : '';
+    $('#meterHint').textContent = hint;
+  }
+
+  function updateMatchUi() {
+    const p1 = $('#pw').value, p2 = $('#pw2').value;
+    const pill = $('#matchPill');
+    if (!p2) { pill.hidden = true; return; }
+    pill.hidden = false;
+    if (p1 === p2) {
+      pill.className = 'match-pill';
+      pill.textContent = 'Coincidono';
+    } else {
+      pill.className = 'match-pill bad';
+      pill.textContent = 'Non coincidono';
+    }
+  }
+
+  $('#pw').addEventListener('input', () => { updateStrengthUi(); updateMatchUi(); });
+  $('#pw2').addEventListener('input', updateMatchUi);
+
+  const VOCAB = [
+    'albero','ambra','ancora','argento','atlante','aurora','baluardo','bastione','bussola','calice',
+    'campo','cardine','castello','cedro','cenere','chiave','cifra','cimiero','cobalto','colonna',
+    'cometa','corallo','cristallo','cupola','darsena','diamante','eclissi','elice','enigmi','ercole',
+    'esagono','falco','faro','ferro','fiamma','fiordo','folgore','forgia','frangia','fulmine',
+    'galassia','gemma','ghiaccio','giada','granito','grifone','guardia','isola','labirinto','lancia',
+    'lanterna','lastra','legione','levante','limbo','lince','logica','luce','magnete','manto',
+    'marmo','matrice','meridiana','metallo','miniera','miraggio','modulo','monolite','mosaico','nautilo',
+    'nebulosa','nettuno','nicchia','nodo','nuvola','oasi','oceano','ombra','onice','orbita',
+    'orizzonte','oro','ossidiana','ottagono','palazzo','parabola','pendolo','perla','pilastro','pianeta',
+    'pietra','platino','polare','portale','prisma','quarzo','radice','raggio','ramparo','rifugio',
+    'rocca','runa','sabbia','satellite','scudo','segreto','selce','sentiero','sfinge','sigillo',
+    'silenzio','smeraldo','solstizio','sorgente','specchio','spirale','stella','tempio','titano','topazio',
+    'torre','trama','tridente','tuono','valico','vallo','veliero','vertice','vetro','vigilia',
+    'vortice','zaffiro','zenit','zodiaco'
+  ];
+  const CHARSET = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!#$%&*+-=?@^_';
+
+  function randIndex(max) {
+    const limit = Math.floor(0x100000000 / max) * max;
+    const u = new Uint32Array(1);
+    do { crypto.getRandomValues(u); } while (u[0] >= limit);
+    const res = u[0] % max;
+    u[0] = 0;
+    return res;
+  }
+
+  let genMode = 'words';
+  let currentCandidate = '';
+
+  function generateSecret() {
+    if (genMode === 'words') {
+      const words = [];
+      for (let i = 0; i < 6; i++) words.push(VOCAB[randIndex(VOCAB.length)]);
+      words[randIndex(6)] += randIndex(90) + 10;
+      currentCandidate = words.join('-');
+    } else {
+      let s = '';
+      for (let i = 0; i < 28; i++) s += CHARSET[randIndex(CHARSET.length)];
+      currentCandidate = s;
+    }
+    $('#genPreview').textContent = currentCandidate;
+    $('#copyLbl').textContent = 'Usa e copia';
+  }
+
+  $('#btnGenToggle').addEventListener('click', () => {
+    const dr = $('#genDrawer');
+    dr.hidden = !dr.hidden;
+    if (!dr.hidden) generateSecret();
+  });
+
+  $('#gmWords').addEventListener('click', () => {
+    genMode = 'words';
+    $('#gmWords').setAttribute('aria-pressed', 'true');
+    $('#gmChars').setAttribute('aria-pressed', 'false');
+    generateSecret();
+  });
+
+  $('#gmChars').addEventListener('click', () => {
+    genMode = 'chars';
+    $('#gmChars').setAttribute('aria-pressed', 'true');
+    $('#gmWords').setAttribute('aria-pressed', 'false');
+    generateSecret();
+  });
+
+  $('#btnRegen').addEventListener('click', generateSecret);
+
+  function applyGenerated() {
+    if (!currentCandidate) return;
+    $('#pw').value = currentCandidate;
+    $('#pw2').value = currentCandidate;
+    updateStrengthUi();
+    updateMatchUi();
+  }
+
+  $('#btnGenUse').addEventListener('click', () => {
+    applyGenerated();
+    $('#genDrawer').hidden = true;
+  });
+
+  $('#btnGenCopy').addEventListener('click', async () => {
+    applyGenerated();
+    try {
+      await navigator.clipboard.writeText(currentCandidate);
+      $('#copyLbl').textContent = 'Copiata!';
+    } catch (_) {
+      $('#copyLbl').textContent = 'Applicata';
+    }
+  });
+
+  function updateAdvBadge() {
+    const active = Boolean(keyfileBlob) || (mode === 'enc' && (protLevel !== 1 || $('#chkMask').checked));
+    $('#advBadge').hidden = !active;
+  }
+
+  function updateKeyfileUi() {
+    const pill = $('#kfPill');
+    if (keyfileBlob) {
+      pill.classList.add('active');
+      $('#kfName').textContent = keyfileBlob.name + ' (' + fmtSize(keyfileBlob.size) + ')';
+      $('#btnKfClear').hidden = false;
+    } else {
+      pill.classList.remove('active');
+      $('#kfName').textContent = 'Nessun file chiave associato';
+      $('#btnKfClear').hidden = true;
+    }
+    updateAdvBadge();
+  }
+
+  $('#fKeyfile').addEventListener('change', e => {
+    if (e.target.files && e.target.files[0]) {
+      keyfileBlob = e.target.files[0];
+      updateKeyfileUi();
+      hideStatus();
+    }
+    e.target.value = '';
+  });
+
+  $('#btnKfClear').addEventListener('click', () => {
+    keyfileBlob = null;
+    updateKeyfileUi();
+  });
+
+  $('#btnKfGen').addEventListener('click', () => {
+    const raw = csprng(64);
+    const id = hexOf(csprng(4));
+    const fname = 'aegiron-' + id + '.key';
+    const f = new File([raw], fname, { type: 'application/octet-stream' });
+    wipe(raw);
+    keyfileBlob = f;
+    updateKeyfileUi();
+    downloadBlob(f, fname);
+    showStatus('warn', 'File chiave generato e allegato.', 'Conserva "' + fname + '" in luogo sicuro: sarà indispensabile insieme alla password.');
+  });
+
+  document.querySelectorAll('[data-prof]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      protLevel = Number(btn.dataset.prof);
+      document.querySelectorAll('[data-prof]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      updateAdvBadge();
+    });
+  });
+
+  $('#chkMask').addEventListener('change', updateAdvBadge);
+
+  function iconForPath(p) {
+    if (/\.(zip|7z|rar|tar|gz|aegiron)$/i.test(p)) return '#i-zip';
+    if (p.includes('/')) return '#i-folder';
+    return '#i-file';
+  }
+
+  function addEntries(list) {
+    if (!list.length) return;
+    staged.push(...list);
+    renderStaging();
+    hideStatus();
+    refreshIdleDial();
+  }
+
+  function renderStaging() {
+    const box = $('#stagingBox');
+    box.hidden = mode !== 'enc' || !staged.length;
+    if (!staged.length) return;
+
+    const tot = staged.reduce((s, e) => s + e.file.size, 0);
+    $('#stagingSum').textContent = staged.length + (staged.length === 1 ? ' elemento · ' : ' elementi · ') + fmtSize(tot);
+
+    const ul = $('#stagingList');
+    ul.textContent = '';
+    const limit = Math.min(staged.length, 250);
+    for (let i = 0; i < limit; i++) {
+      const e = staged[i];
+      const li = document.createElement('li');
+
+      const ic = document.createElement('span');
+      ic.className = 'f-ico';
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'ico');
+      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', iconForPath(e.path));
+      svg.appendChild(use);
+      ic.appendChild(svg);
+
+      const nm = document.createElement('span');
+      nm.className = 'f-name';
+      nm.textContent = e.path;
+      nm.title = e.path;
+
+      const sz = document.createElement('span');
+      sz.className = 'f-size';
+      sz.textContent = fmtSize(e.file.size);
+
+      const rm = document.createElement('button');
+      rm.type = 'button';
+      rm.className = 'rm-btn';
+      rm.title = 'Rimuovi dalla selezione';
+      const rSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      rSvg.setAttribute('class', 'ico');
+      const rUse = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      rUse.setAttribute('href', '#i-x');
+      rSvg.appendChild(rUse);
+      rm.appendChild(rSvg);
+      rm.addEventListener('click', () => {
+        if (busy) return;
+        staged.splice(i, 1);
+        renderStaging();
+        refreshIdleDial();
+      });
+
+      li.append(ic, nm, sz, rm);
+      ul.appendChild(li);
+    }
+
+    if (staged.length > limit) {
+      const more = document.createElement('li');
+      const sp = document.createElement('span');
+      sp.className = 'f-name';
+      sp.style.color = 'var(--mute)';
+      sp.textContent = '… e altri ' + (staged.length - limit) + ' file inclusi';
+      more.appendChild(sp);
+      ul.appendChild(more);
+    }
+  }
+
+  $('#btnClear').addEventListener('click', () => {
+    if (busy) return;
+    staged = [];
+    renderStaging();
+    refreshIdleDial();
+  });
+
+  $('#fFiles').addEventListener('change', e => {
+    addEntries([...e.target.files].map(f => ({ file: f, path: f.name })));
+    e.target.value = '';
+  });
+
+  $('#fFolder').addEventListener('change', e => {
+    addEntries([...e.target.files].map(f => ({ file: f, path: f.webkitRelativePath || f.name })));
+    e.target.value = '';
+  });
+
+  async function selectDecArchive(f) {
+    if (!f) return;
+    decFile = f;
+    decItems = null;
+    stopWipeTimer();
+    decBase = f.name.replace(/\.aegiron$/i, '') || 'archivio_estratto';
+    $('#vaultOut').hidden = true;
+    hideStatus();
+    refreshIdleDial();
+
+    const info = await inspectArchiveHeader(f);
+    if (!info.valid) {
+      showStatus('err', 'Formato non riconosciuto.', info.unsupported ? 'Questo archivio richiede una versione più recente.' : 'Seleziona un file .aegiron integro.');
+      return;
+    }
+    if (info.needsKeyfile && !keyfileBlob) {
+      $('#advBox').open = true;
+      showStatus('warn', 'File chiave richiesto.', 'Questo archivio utilizza un secondo fattore: seleziona il relativo file chiave nelle opzioni avanzate.');
+    }
+  }
+
+  $('#fDec').addEventListener('change', e => {
+    selectDecArchive(e.target.files[0]);
+    e.target.value = '';
+  });
+
+  async function traverseEntry(entry, prefix, out) {
+    if (entry.isFile) {
+      const file = await new Promise((res, rej) => entry.file(res, rej));
+      out.push({ file, path: prefix + entry.name });
+    } else if (entry.isDirectory) {
+      const reader = entry.createReader();
+      const entries = [];
+      while (true) {
+        const batch = await new Promise((res, rej) => reader.readEntries(res, rej));
+        if (!batch.length) break;
+        entries.push(...batch);
+      }
+      for (const child of entries) await traverseEntry(child, prefix + entry.name + '/', out);
+    }
+  }
+
+  ['dragenter', 'dragover'].forEach(ev => {
+    window.addEventListener(ev, e => {
+      e.preventDefault();
+      if (!busy) $('#dial').dataset.over = 'true';
+    });
+  });
+
+  window.addEventListener('dragleave', e => {
+    if (!e.relatedTarget) $('#dial').dataset.over = 'false';
+  });
+
+  window.addEventListener('drop', async e => {
+    e.preventDefault();
+    $('#dial').dataset.over = 'false';
+    if (busy) return;
+    const dt = e.dataTransfer;
+    const files = [...(dt.files || [])];
+    if (!files.length) return;
+
+    if (files.length === 1 && /\.aegiron$/i.test(files[0].name)) {
+      setMode('dec');
+      await selectDecArchive(files[0]);
+      return;
+    }
+    if (mode === 'dec') {
+      await selectDecArchive(files[0]);
+      return;
+    }
+
+    if (dt.items && dt.items.length && dt.items[0].webkitGetAsEntry) {
+      const rootEntries = [...dt.items].map(i => i.webkitGetAsEntry()).filter(Boolean);
+      const collected = [];
+      for (const en of rootEntries) await traverseEntry(en, '', collected);
+      addEntries(collected);
+    } else {
+      addEntries(files.map(f => ({ file: f, path: f.name })));
+    }
+  });
+
+  function computeOutFilename() {
+    if ($('#chkMask').checked) {
+      return 'vault-' + hexOf(csprng(5)) + '.aegiron';
+    }
+    if (staged.length === 1 && !staged[0].path.includes('/')) {
+      return staged[0].path + '.aegiron';
+    }
+    const roots = new Set(staged.map(e => e.path.split('/')[0]));
+    if (roots.size === 1 && staged.every(e => e.path.includes('/'))) {
+      return [...roots][0] + '.aegiron';
+    }
+    return 'archivio.aegiron';
+  }
+
+  function setBusyState(on) {
+    busy = on;
+    $('#btnGo').disabled = on;
+    $('#mEnc').disabled = on;
+    $('#mDec').disabled = on;
+    $('#btnWipe').disabled = on;
+  }
+
+  function onWorkProgress(p, label) {
+    setProgressVisual(p);
+    setDial('busy', Math.round(p * 100) + '%', label, '#i-orbit');
+  }
+
+  async function executeAction() {
+    if (busy) return;
+    hideStatus();
+    const pw = $('#pw').value;
+
+    if (mode === 'enc') {
+      if (!staged.length) {
+        return showStatus('err', 'Nessun elemento selezionato.', 'Trascina file o cartelle nel quadrante prima di procedere.');
+      }
+      if (pw.length < 8) {
+        return showStatus('err', 'Password troppo breve.', 'Inserisci almeno 8 caratteri (10 o più raccomandati).');
+      }
+      if (pw !== $('#pw2').value) {
+        return showStatus('err', 'Conferma non corrispondente.', 'Verifica che entrambi i campi password siano identici.');
+      }
+
+      setBusyState(true);
+      try {
+        onWorkProgress(0.02, 'Inizializzazione…');
+        const outBlob = await encryptArchive(staged, pw, { level: protLevel, keyfile: keyfileBlob }, onWorkProgress);
+        const outName = computeOutFilename();
+        downloadBlob(outBlob, outName);
+        setProgressVisual(1);
+        setDial('done', 'Protetto', outName, '#i-shield-ok');
+        showStatus(
+          'ok',
+          'Archivio generato (' + fmtSize(outBlob.size) + ').',
+          'Il download è stato avviato. Custodisci con cura le credenziali.',
+          'Scarica di nuovo',
+          () => downloadBlob(outBlob, outName)
+        );
+      } catch (_) {
+        setDial('error', 'Interrotto', 'Operazione non completata', '#i-alert');
+        showStatus('err', 'Impossibile completare la protezione.', 'Verifica la memoria disponibile sul dispositivo e riprova.');
+      } finally {
+        setBusyState(false);
+      }
+    } else {
+      if (!decFile) {
+        return showStatus('err', 'Nessun archivio selezionato.', 'Trascina o scegli un file .aegiron da aprire.');
+      }
+      if (!pw) {
+        return showStatus('err', 'Password mancante.', 'Inserisci la password utilizzata durante la creazione dell’archivio.');
+      }
+
+      setBusyState(true);
+      $('#vaultOut').hidden = true;
+      stopWipeTimer();
+
+      try {
+        onWorkProgress(0.02, 'Verifica archivio…');
+        decItems = await decryptArchive(decFile, pw, keyfileBlob, onWorkProgress);
+        setProgressVisual(1);
+        const countLbl = decItems.length === 1 ? '1 file estratto' : decItems.length + ' file estratti';
+        setDial('done', 'Verificato', countLbl, '#i-shield-ok');
+        renderExtracted('');
+        $('#filterWrap').hidden = decItems.length <= 5;
+        $('#vaultOut').hidden = false;
+        touchWipeTimer();
+        showStatus('ok', 'Apertura completata.', 'Autenticità e integrità di tutti gli elementi confermate.');
+      } catch (err) {
+        const code = err && err.message;
+        if (code === 'KEYFILE_REQ') {
+          $('#advBox').open = true;
+          setDial('error', 'Chiave richiesta', 'Allega il file chiave', '#i-key');
+          showStatus('warn', 'Manca il file chiave.', 'Questo archivio richiede anche il file chiave originale nelle opzioni avanzate.');
+        } else if (code === 'KEYFILE_UNEXP') {
+          setDial('error', 'Chiave superflua', 'Rimuovi il file chiave', '#i-key');
+          showStatus('warn', 'File chiave non previsto.', 'Questo archivio è stato protetto solo con password: rimuovi il file chiave allegato e riprova.');
+        } else if (code === 'AUTH') {
+          setDial('error', 'Accesso negato', 'Credenziali errate o dati alterati', '#i-alert');
+          showStatus('err', 'Autenticazione non riuscita.', 'Controlla maiuscole, spazi ed eventuale file chiave. Se le credenziali sono esatte, l’archivio risulta alterato o danneggiato.');
+        } else if (code === 'VERSION') {
+          setDial('error', 'Non supportato', 'Versione archivio sconosciuta', '#i-alert');
+          showStatus('err', 'Versione archivio non supportata.', 'Questo file richiede una revisione più recente dell’applicazione.');
+        } else {
+          setDial('error', 'File non valido', 'Formato non riconosciuto', '#i-alert');
+          showStatus('err', 'Archivio non valido o incompleto.', 'Seleziona un file .aegiron integro.');
+        }
+      } finally {
+        setBusyState(false);
+      }
+    }
+  }
+
+  $('#btnGo').addEventListener('click', executeAction);
+  window.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      executeAction();
+    }
+  });
+
+  function renderExtracted(query) {
+    if (!decItems) return;
+    const ul = $('#resList');
+    ul.textContent = '';
+    const q = query.trim().toLowerCase();
+    const filtered = q ? decItems.filter(f => f.path.toLowerCase().includes(q)) : decItems;
+
+    filtered.forEach(item => {
+      const li = document.createElement('li');
+
+      const ic = document.createElement('span');
+      ic.className = 'f-ico';
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('class', 'ico');
+      const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', iconForPath(item.path));
+      svg.appendChild(use);
+      ic.appendChild(svg);
+
+      const nm = document.createElement('span');
+      nm.className = 'f-name';
+      nm.textContent = item.path;
+      nm.title = item.path;
+
+      const sz = document.createElement('span');
+      sz.className = 'f-size';
+      sz.textContent = fmtSize(item.blob.size);
+
+      const dl = document.createElement('button');
+      dl.type = 'button';
+      dl.className = 'dl-mini';
+      dl.textContent = 'Scarica';
+      dl.addEventListener('click', () => {
+        touchWipeTimer();
+        downloadBlob(item.blob, item.path.split('/').pop());
+      });
+
+      li.append(ic, nm, sz, dl);
+      ul.appendChild(li);
+    });
+
+    $('#zipLbl').textContent = decItems.length === 1 ? 'Scarica file estratto' : 'Scarica tutto in formato ZIP (' + decItems.length + ')';
+  }
+
+  $('#resFilter').addEventListener('input', e => renderExtracted(e.target.value));
+
+  $('#btnZip').addEventListener('click', async () => {
+    if (!decItems || busy) return;
+    touchWipeTimer();
+    if (decItems.length === 1) {
+      downloadBlob(decItems[0].blob, decItems[0].path.split('/').pop());
+      return;
+    }
+    try {
+      setBusyState(true);
+      const z = await makeZip(decItems);
+      downloadBlob(z, decBase + '.zip');
+    } catch (_) {
+      showStatus('err', 'Creazione ZIP non riuscita.', 'Scarica i singoli elementi dall’elenco.');
+    } finally {
+      setBusyState(false);
+    }
+  });
+
+  setMode('enc');
+})();
+</script>
+</body>
+</html>
