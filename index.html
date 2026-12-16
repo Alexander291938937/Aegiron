@@ -1270,6 +1270,196 @@ input[type="file"] {
     animation: none !important;
   }
 }
+/* Aegiron workspace: quiet surfaces, one primary action, and a clear file flow. */
+:root {
+  --bg: #f3f5ef;
+  --surface: #fff;
+  --surface-2: #f7f8f4;
+  --surface-3: #e9eee5;
+  --ink: #172620;
+  --ink-2: #344a40;
+  --mute: #52665a;
+  --line: #dce4da;
+  --line-strong: #acbcaf;
+  --accent: #285741;
+  --accent-hover: #204532;
+  --accent-soft: #e3eee2;
+  --accent-ink: #fff;
+  --hero-accent: #35604c;
+  --ok: #276247;
+  --ok-soft: #e5f1e7;
+  --warn: #824612;
+  --warn-soft: #f8ece0;
+  --err: #a42e38;
+  --err-soft: #f9e9eb;
+  --shadow-lg: none;
+  --shadow-sm: none;
+  --radius-xl: 16px;
+  --radius-md: 9px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101612;
+    --surface: #181f1a;
+    --surface-2: #1d2720;
+    --surface-3: #27382c;
+    --ink: #edf4ec;
+    --ink-2: #d1ded1;
+    --mute: #abbcaf;
+    --line: #35473a;
+    --line-strong: #607466;
+    --accent: #c8ecbc;
+    --accent-hover: #d9f3d0;
+    --accent-soft: #243c2b;
+    --accent-ink: #17291a;
+    --hero-accent: #bbdfb6;
+    --ok: #b7e5b3;
+    --ok-soft: #23392a;
+    --warn: #fcc180;
+    --warn-soft: #39291e;
+    --err: #feb6be;
+    --err-soft: #3d252b;
+    --shadow-lg: none;
+    --shadow-sm: none;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101612;
+  --surface: #181f1a;
+  --surface-2: #1d2720;
+  --surface-3: #27382c;
+  --ink: #edf4ec;
+  --ink-2: #d1ded1;
+  --mute: #abbcaf;
+  --line: #35473a;
+  --line-strong: #607466;
+  --accent: #c8ecbc;
+  --accent-hover: #d9f3d0;
+  --accent-soft: #243c2b;
+  --accent-ink: #17291a;
+  --hero-accent: #bbdfb6;
+  --ok: #b7e5b3;
+  --ok-soft: #23392a;
+  --warn: #fcc180;
+  --warn-soft: #39291e;
+  --err: #feb6be;
+  --err-soft: #3d252b;
+  --shadow-lg: none;
+  --shadow-sm: none;
+  color-scheme: dark;
+}
+body { justify-content: flex-start; background: var(--bg); padding: 22px 24px 32px; }
+.shell { max-width: 1080px; }
+.topbar { min-height: 57px; flex-wrap: nowrap; padding-bottom: 16px; margin: 0; border-bottom: 1px solid var(--line); }
+.brand { gap: 10px; min-width: 0; }
+.brand-txt h1 { font-size: 19px; line-height: 1.15; letter-spacing: -.025em; }
+.crest { width: 36px; height: 36px; border-radius: 9px; color: var(--accent-ink); background: var(--accent); box-shadow: none; }
+.crest svg { width: 23px; height: 23px; }
+.top-actions { gap: 8px; flex-wrap: nowrap; }
+.badge-airgap { color: var(--ink-2); background: transparent; border: 0; border-radius: 0; padding: 0 10px 0 0; }
+.badge-airgap .dot { width: 7px; height: 7px; background: var(--ok); box-shadow: none; animation: none; }
+.icon-btn { background: var(--surface); height: 38px; min-width: 38px; border-radius: 8px; color: var(--ink-2); box-shadow: none; }
+.icon-btn:hover:not(:disabled) { background: var(--surface-3); color: var(--ink); }
+.workspace-intro { margin: 42px 0 26px; }
+.workspace-kicker { margin: 0 0 9px; color: var(--hero-accent); font: 700 11px/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+.workspace-intro h2 { margin: 0; font-size: clamp(29px, 5vw, 55px); line-height: 1.04; letter-spacing: -.052em; font-weight: 720; }
+.workspace-intro > p:last-child { color: var(--mute); margin: 13px 0 0; font-size: 16px; max-width: 50ch; }
+.vault-card { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); align-items: start; gap: 18px; border: 0; border-radius: 0; box-shadow: none; overflow: visible; background: transparent; }
+.workspace-toolbar { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.mode-switch { display: grid; grid-template-columns: 1fr 1fr; margin: 0; padding: 4px; background: var(--surface-3); border: 1px solid var(--line); border-radius: 10px; width: min(100%, 349px); box-shadow: none; gap: 4px; }
+.mode-switch button { min-width: 0; min-height: 39px; gap: 7px; padding: 6px 12px; font-size: 13px; font-weight: 650; color: var(--ink-2); border-radius: 7px; box-shadow: none; }
+.mode-switch button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); box-shadow: none; }
+.mode-switch button[aria-pressed="true"]:hover:not(:disabled) { background: var(--accent-hover); }
+.archive-format { font: 600 11px/1 var(--mono); color: var(--mute); letter-spacing: .06em; white-space: nowrap; }
+.col-stage,.col-ctrl { width: 100%; min-width: 0; display: block; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+.step-label { margin: 0 0 5px; font: 650 11px/1.4 var(--mono); letter-spacing: .085em; text-transform: uppercase; color: var(--hero-accent); }
+.stage-head { margin: 0 0 17px; }
+.stage-head h2, .sec-title h2 { color: var(--ink); margin: 0; font-weight: 690; font-size: 21px; line-height: 1.2; letter-spacing: -.027em; }
+.stage-head p:last-child { color: var(--mute); margin: 6px 0 0; font-size: 13px; }
+.sec-title { margin: 0 0 16px; gap: 4px; }
+.sec-title span { margin-top: 2px; color: var(--mute); font-size: 13px; }
+.stage-wrap { display: block; margin: 0; width: 100%; padding: 0; }
+.dial { position: relative; width: 100%; height: auto; min-height: 208px; aspect-ratio: auto; display: flex; justify-content: center; align-items: center; border: 1px dashed var(--line-strong); border-radius: 12px; padding: 22px 16px; background: var(--surface-2); box-shadow: none; text-align: center; }
+.dial:hover:not(:disabled), .dial[data-over="true"] { background: var(--accent-soft); border-color: var(--accent); transform: none; }
+.dial:active:not(:disabled) { transform: none; }
+.dial-center { position: static; transform: none; inset: auto; width: 100%; display: grid; justify-items: center; gap: 0; pointer-events: none; }
+.dial-emblem { width: 45px; height: 45px; border-radius: 11px; margin: 0 0 13px; display: grid; place-items: center; color: var(--hero-accent); background: var(--accent-soft); box-shadow: none; border: 0; }
+.dial-emblem svg { width: 22px; height: 22px; }
+.dial-title, .dial[data-state="busy"] .dial-title { max-width: 100%; font-size: 19px; line-height: 1.22; white-space: normal; overflow-wrap: anywhere; font-weight: 680; letter-spacing: -.024em; }
+.dial-sub { margin-top: 5px; font-size: 13px; font-weight: 400; color: var(--mute); letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; }
+.dial svg.dial-svg { display: none; }
+.dial[data-state="busy"] .dial-svg { display: block; width: 55px; height: 55px; inset: auto; top: calc(50% - 49px); left: calc(50% - 27.5px); overflow: visible; pointer-events: none; }
+.dial[data-state="busy"] .dial-svg :not(.arc-track):not(.arc-prog) { visibility: hidden; }
+.dial[data-state="busy"] .dial-emblem svg { animation: none; }
+.dial[data-state="busy"] .dial-emblem { background: transparent; }
+.dial[data-state="done"] .dial-emblem,.dial[data-state="error"] .dial-emblem { box-shadow: none; }
+.pick-row { display: flex; flex-wrap: wrap; justify-content: flex-start; margin: 12px 0 0; gap: 8px; }
+.pill-btn, .chip-act { position: relative; min-height: 38px; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); box-shadow: none; font-size: 12px; }
+.pill-btn:hover,.chip-act:hover { border-color: var(--line-strong); background: var(--surface-3); color: var(--ink); transform: none; }
+.pill-btn:focus-within,.chip-act:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pick-row .file-control, .keyfile-bar .file-control { display: block; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; padding: 0; }
+.field { margin-bottom: 12px; }
+.field-top { gap: 5px; margin-bottom: 5px; }
+.field-top label { font-size: 13px; color: var(--ink); letter-spacing: 0; }
+#btnGenToggle { min-height: 33px; }
+.inp-wrap input,.filter-wrap input { background: var(--surface-2); min-height: 45px; font-size: 16px; border-radius: 8px; border: 1px solid var(--line-strong); }
+.inp-wrap input::placeholder,.filter-wrap input::placeholder { color: var(--mute); opacity: 1; }
+.inp-wrap input:focus { background: var(--surface); border-color: var(--accent); box-shadow: none; }
+.inp-end { right: 4px; }
+.eye-btn { width: 36px; height: 36px; color: var(--ink-2); }
+.meter-box { margin-top: 8px; }
+.meter-bars { gap: 5px; }
+.meter-bars i { min-height: 4px; }
+.meter-caption { font-size: 12px; color: var(--mute); margin-top: 5px; }
+.adv-box,.gen-drawer,.staging-box,.vault-out { background: var(--surface-2); border-color: var(--line); border-radius: 10px; box-shadow: none; min-width: 0; }
+.adv-box { margin: 1px 0 13px; }
+.adv-box summary { padding: 10px 11px; min-height: 43px; font-size: 13px; }
+.adv-sum-left,.keyfile-bar,.gen-bar,.gen-actions { flex-wrap: wrap; }
+.seg-3 button,.gen-modes button { white-space: normal; overflow-wrap: anywhere; }
+.kf-pill { min-width: 0; }
+.kf-name { overflow-wrap: anywhere; }
+.file-list .f-name { min-width: 0; }
+.staging-box { margin-top: 14px; }
+.cta-btn,.zip-btn { border-radius: 9px; min-height: 48px; color: var(--accent-ink); background: var(--accent); box-shadow: none; font-size: 14px; font-weight: 680; }
+.cta-btn:hover:not(:disabled),.zip-btn:hover { background: var(--accent-hover); color: var(--accent-ink); transform: none; box-shadow: none; }
+.cta-btn:active:not(:disabled) { transform: none; }
+.status-banner { border-radius: 9px; }
+.footbar { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 7px 20px; margin: 17px 0 0; padding: 13px 0 0; border-top: 1px solid var(--line); font-size: 12px; color: var(--mute); }
+.foot-warn { color: var(--mute); }
+.foot-warn svg { color: var(--warn); }
+@media (max-width: 740px) {
+  body { padding: 14px 15px 26px; }
+  .topbar { padding-bottom: 12px; }
+  .top-actions { gap: 6px; }
+  .workspace-intro { margin: 23px 0 16px; }
+  .workspace-intro > p:last-child { margin-top: 8px; font-size: 14px; }
+  .vault-card { grid-template-columns: minmax(0,1fr); gap: 12px; }
+  .col-stage,.col-ctrl { padding: 16px; border-radius: 13px; }
+  .stage-head { margin-bottom: 11px; }
+  .dial { min-height: 148px; padding: 15px 12px; }
+  .dial-emblem { width: 38px; height: 38px; margin-bottom: 8px; }
+  .dial-title { font-size: 17px; }
+  .dial svg.dial-svg { top: calc(50% - 42px); }
+  .sec-title { margin-bottom: 12px; }
+  .footbar .shortcut { display: none; }
+}
+@media (max-width: 420px) {
+  .archive-format { display: none; }
+  .mode-switch { width: 100%; }
+  .top-actions .badge-airgap { display: none; }
+  .top-actions .icon-btn { padding: 6px; width: 40px; }
+  .top-actions .icon-btn span { display: none; }
+  .pill-btn,.chip-act { min-height: 40px; }
+  .gen-modes,.seg-3 { min-width: 0; width: 100%; }
+  .gen-modes button,.seg-3 button { min-width: 0; }
+}
+.workspace-intro > p:last-child { max-width: 70ch; }
+.sec-title { display: block; }
+.sec-title span { display: block; margin-top: 6px; }
+.dial-sub { width: auto; max-width: 100%; }
+.field:has(#pw:placeholder-shown) .meter-caption { display: none; }
 </style>
 </head>
 <body>
@@ -1382,38 +1572,50 @@ input[type="file"] {
       </div>
       <div class="brand-txt">
         <h1>Aegiron</h1>
-        <p>Protezione file e archivi ad esecuzione locale</p>
+        
       </div>
     </div>
     <div class="top-actions">
       <span class="badge-airgap" title="Nessuna connessione di rete consentita dalla pagina">
         <span class="dot" aria-hidden="true"></span>
-        Locale · Zero Rete
+        Elaborazione locale
       </span>
-      <button class="icon-btn" id="btnWipe" type="button" title="Azzera credenziali, memoria temporanea e file decifrati">
+      <button class="icon-btn" id="btnWipe" type="button" aria-label="Pulisci sessione" title="Azzera credenziali, memoria temporanea e file decifrati">
         <svg class="ico"><use href="#i-broom"/></svg>
-        <span>Pulisci RAM</span>
+        <span>Pulisci sessione</span>
       </button>
-      <button class="icon-btn" id="btnTheme" type="button" title="Cambia tema visivo">
+      <button class="icon-btn" id="btnTheme" type="button" aria-label="Cambia tema" title="Cambia tema visivo">
         <svg class="ico"><use id="themeUse" href="#i-auto"/></svg>
         <span id="themeLbl">Auto</span>
       </button>
     </div>
   </header>
 
+  <section class="workspace-intro" aria-labelledby="workspace-title">
+    <p class="workspace-kicker">Cassaforte locale</p>
+    <h2 id="workspace-title">Proteggi i tuoi file.</h2>
+    <p>Cifra file e cartelle direttamente nel browser. Nessun caricamento online.</p>
+  </section>
+
   <main class="vault-card">
-    <section class="col-stage" aria-label="Area selezione file">
+    <div class="workspace-toolbar">
       <div class="mode-switch" role="group" aria-label="Modalità operativa">
         <button id="mEnc" type="button" aria-pressed="true">
           <svg class="ico"><use href="#i-lock"/></svg>
-          <span>Cifra</span>
+          <span>Cifra file</span>
         </button>
         <button id="mDec" type="button" aria-pressed="false">
           <svg class="ico"><use href="#i-unlock"/></svg>
-          <span>Decifra</span>
+          <span>Apri archivio</span>
         </button>
       </div>
-
+      <span class="archive-format">FORMATO .AEGIRON</span>
+    </div>
+    <section class="col-stage" aria-label="Area selezione file">
+      <div class="stage-head">
+        <p class="step-label">01 / File</p>
+        <h2>Seleziona i file</h2>
+      </div>
       <div class="stage-wrap">
         <button class="dial" id="dial" type="button" data-state="idle" aria-live="polite">
           <svg class="dial-svg" viewBox="0 0 320 320" aria-hidden="true">
@@ -1440,23 +1642,19 @@ input[type="file"] {
         <label class="pill-btn" for="fFiles">
           <svg class="ico"><use href="#i-file"/></svg>
           <span>Aggiungi file</span>
-        </label>
+        <input type="file" class="file-control" aria-label="Aggiungi file" id="fFiles" multiple></label>
         <label class="pill-btn" for="fFolder">
           <svg class="ico"><use href="#i-folder"/></svg>
           <span>Aggiungi cartella</span>
-        </label>
+        <input type="file" class="file-control" aria-label="Aggiungi cartella" id="fFolder" webkitdirectory directory multiple></label>
       </div>
       <div class="pick-row" id="pickDec" hidden>
         <label class="pill-btn" for="fDec">
           <svg class="ico"><use href="#i-unlock"/></svg>
           <span>Scegli archivio .aegiron</span>
-        </label>
+        <input type="file" class="file-control" aria-label="Scegli archivio .aegiron" id="fDec" accept=".aegiron,application/octet-stream"></label>
       </div>
 
-      <input type="file" id="fFiles" multiple>
-      <input type="file" id="fFolder" webkitdirectory directory multiple>
-      <input type="file" id="fDec" accept=".aegiron,application/octet-stream">
-      <input type="file" id="fKeyfile">
 
       <div class="staging-box" id="stagingBox" hidden>
         <div class="staging-head">
@@ -1470,8 +1668,9 @@ input[type="file"] {
     <section class="col-ctrl" aria-label="Credenziali e protezione">
       <div>
         <div class="sec-title">
+          <p class="step-label">02 / Password</p>
           <h2 id="ctrlHeading">Credenziali di protezione</h2>
-          <span id="ctrlSub">Elaborazione in memoria isolata</span>
+          <span id="ctrlSub">La password è necessaria per riaprire l’archivio.</span>
         </div>
 
         <div class="field">
@@ -1568,7 +1767,7 @@ input[type="file"] {
                 <label class="chip-act" for="fKeyfile">
                   <svg class="ico"><use href="#i-key"/></svg>
                   <span>Seleziona</span>
-                </label>
+                <input type="file" class="file-control" aria-label="Seleziona" id="fKeyfile"></label>
                 <button class="chip-act" id="btnKfGen" type="button" title="Genera e scarica un nuovo file chiave casuale">
                   <svg class="ico"><use href="#i-download"/></svg>
                   <span>Crea nuovo</span>
@@ -1638,7 +1837,7 @@ input[type="file"] {
       <svg class="ico"><use href="#i-alert"/></svg>
       <span>Senza password (ed eventuale file chiave) il recupero dei dati è impossibile.</span>
     </span>
-    <span>Scorciatoia rapida: Ctrl + Invio</span>
+    <span class="shortcut">Ctrl + Invio per avviare</span>
   </footer>
 </div>
 

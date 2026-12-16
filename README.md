@@ -4,12 +4,14 @@ Aegiron è una cassaforte locale per cifrare file e cartelle direttamente nel br
 
 **[Apri Aegiron](https://alexander291938937.github.io/Aegiron/)** · **[Guida d’uso](docs/guida.md)** · **[Licenza MIT](LICENSE)**
 
-![Interfaccia di Aegiron in modalità Proteggi, senza file o password inseriti](docs/anteprima.webp)
+![Interfaccia di Aegiron in modalità Cifra file, senza file o password inseriti](docs/anteprima.webp)
+
+[Anteprima su telefono in tema scuro](docs/anteprima-mobile.webp).
 
 ## In breve
 
-1. In **Proteggi**, seleziona i file o la cartella, imposta e conferma la password, quindi scarica l’archivio.
-2. In **Apri**, seleziona l’archivio `.aegiron` e inserisci la stessa password. Se avevi usato un file chiave, allega anche quello.
+1. In **Cifra file**, seleziona i file o la cartella, imposta e conferma la password, quindi scarica l’archivio.
+2. In **Apri archivio**, seleziona l’archivio `.aegiron` e inserisci la stessa password. Se avevi usato un file chiave, allega anche quello.
 3. Scarica i file estratti singolarmente, oppure come ZIP se sono più di uno.
 
 I file, la password e il file chiave vengono elaborati nel browser. GitHub Pages serve la pagina statica. Per usare Aegiron senza connessione, scarica [`index.html`](index.html) e apri il file locale in un browser aggiornato.
