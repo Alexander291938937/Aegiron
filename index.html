@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it" data-theme="auto">
+<html lang="it" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1460,6 +1460,323 @@ body { justify-content: flex-start; background: var(--bg); padding: 22px 24px 32
 .sec-title span { display: block; margin-top: 6px; }
 .dial-sub { width: auto; max-width: 100%; }
 .field:has(#pw:placeholder-shown) .meter-caption { display: none; }
+/* Aegiron: a focused, two-step archive workspace. */
+:root {
+  --bg:#f4f2fc; --surface:#fff; --surface-2:#f8f6ff; --surface-3:#ede8fc;
+  --ink:#1d1830; --ink-2:#352a51; --mute:#5d5274; --line:#e4def3; --line-strong:#bbb0d2;
+  --accent:#5632cc; --accent-hover:#4525ae; --accent-ink:#fff; --accent-soft:#eee7ff;
+  --ok:#1f6349; --ok-soft:#e4f2ec; --err:#a53051; --err-soft:#fbe9ef; --warn:#85521b; --warn-soft:#faefdf;
+  --grid:#e8e1f8; --royal:#5632cc; --shadow-lg:none; --shadow-sm:none; color-scheme:light;
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#100d1a; --surface:#1b1529; --surface-2:#221934; --surface-3:#2d2244;
+    --ink:#f7f2ff; --ink-2:#e1d7f0; --mute:#b8a9d0; --line:#392d50; --line-strong:#655477;
+    --accent:#c0aaff; --accent-hover:#d6c7ff; --accent-ink:#231342; --accent-soft:#30214e;
+    --ok:#a5e1c3; --ok-soft:#20392f; --err:#ffb1cb; --err-soft:#412332; --warn:#ffca91; --warn-soft:#3c2923;
+    --grid:#2c2140; --royal:#c0aaff; --shadow-lg:none; --shadow-sm:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#100d1a; --surface:#1b1529; --surface-2:#221934; --surface-3:#2d2244;
+  --ink:#f7f2ff; --ink-2:#e1d7f0; --mute:#b8a9d0; --line:#392d50; --line-strong:#655477;
+  --accent:#c0aaff; --accent-hover:#d6c7ff; --accent-ink:#231342; --accent-soft:#30214e;
+  --ok:#a5e1c3; --ok-soft:#20392f; --err:#ffb1cb; --err-soft:#412332; --warn:#ffca91; --warn-soft:#3c2923;
+  --grid:#2c2140; --royal:#c0aaff; --shadow-lg:none; --shadow-sm:none; color-scheme:dark;
+}
+body {padding: 25px 24px 24px;background:var(--bg);}
+.shell {max-width:1120px;}
+.topbar {padding:0 0 15px;border-bottom:1px solid var(--line);margin:0 0 28px;}
+.brand {gap:11px;}
+.brand-txt h1 {font-size:20px;letter-spacing:-.03em;}
+.brand-note {display:block;margin-top:3px;color:var(--mute);font:650 9px/1.1 var(--mono);letter-spacing:.13em;text-transform:uppercase;}
+.crest {width:39px;height:39px;border-radius:12px;background:var(--accent);color:var(--accent-ink);}
+.crest svg {width:22px;height:22px;}
+.top-actions .badge-airgap {padding-right:7px;}
+.icon-btn {border-color:var(--line);background:var(--surface-2);}
+.icon-btn:hover:not(:disabled) {background:var(--surface-3);}
+.journey {display:grid;grid-template-columns:230px minmax(0,1fr);gap:22px;align-items:start;}
+.journey-rail {background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:17px;}
+.rail-kicker,.card-kicker {color:var(--mute);font:700 10px/1.3 var(--mono);letter-spacing:.15em;text-transform:uppercase;}
+.rail-kicker {margin:3px 0 12px;}
+.mode-switch {display:grid;width:100%;margin:0;background:transparent;border:0;padding:0;gap:7px;grid-template-columns:1fr;box-shadow:none;}
+.mode-switch button {display:grid;grid-template-columns:25px minmax(0,1fr);align-content:center;align-items:center;text-align:left;justify-content:start;min-height:54px;padding:7px 8px;gap:5px;border:1px solid transparent;border-radius:9px;color:var(--ink-2);background:transparent;}
+.mode-switch button[aria-pressed="true"],.mode-switch button[aria-pressed="true"]:hover:not(:disabled) {color:var(--ink);background:var(--accent-soft);border-color:var(--line-strong);box-shadow:none;}
+.mode-switch button:not([aria-pressed="true"]):hover:not(:disabled) {background:var(--surface-2);}
+.mode-switch button svg {color:var(--royal);}
+.mode-switch button span {display:block;font-size:13px;font-weight:690;}
+.mode-switch button small {display:block;font:400 11px/1.4 var(--sans);color:var(--mute);margin-top:3px;}
+.rail-note {margin:18px 0 0;border-top:1px solid var(--line);padding:13px 0 0;color:var(--mute);font-size:12px;line-height:1.55;}
+.rail-note strong {color:var(--ink);display:block;margin-bottom:3px;font-size:12px;}
+.journey-main {min-width:0;}
+.workflow {display:flex;align-items:center;gap:12px;margin:0 0 13px;padding:0;list-style:none;}
+.workflow li {display:flex;align-items:center;gap:7px;font-size:12px;font-weight:650;color:var(--mute);}
+.workflow li[aria-current="step"] {color:var(--ink);}
+.workflow .badge-number {width:23px;height:23px;display:grid;place-items:center;flex:0 0 auto;color:var(--mute);border:1px solid var(--line-strong);border-radius:50%;font:700 11px/1 var(--mono);}
+.workflow li[aria-current="step"] .badge-number {color:var(--accent-ink);background:var(--accent);border-color:var(--accent);}
+.workflow .flow-line {width:29px;height:1px;background:var(--line-strong);}
+.vault-card {display:block;background:transparent;}
+.col-stage,.col-ctrl {border:1px solid var(--line);border-radius:18px;padding:27px;}
+.col-ctrl {max-width:none;}
+.stage-head {margin:0 0 20px;}
+.card-kicker {color:var(--royal);margin:0 0 8px;}
+.stage-head h2, .sec-title h2 {margin:0;font-size:clamp(25px,4.6vw,43px);line-height:1.05;font-weight:730;letter-spacing:-.045em;}
+.stage-head p:last-child {color:var(--mute);font-size:14px;margin:9px 0 0;}
+.dial {min-height:253px; border:1px dashed var(--line-strong);border-radius:14px;cursor:pointer;background-color:var(--surface-2);background-image:linear-gradient(to right, var(--grid) 1px, transparent 1px),linear-gradient(to bottom, var(--grid) 1px, transparent 1px);background-size:22px 22px;transition:background-color .15s,border-color .15s;}
+.dial:hover:not(:disabled), .dial[data-over="true"] {background-color:var(--accent-soft);border-color:var(--accent);}
+.dial-center {gap:0;}
+.dial-emblem {width:58px;height:58px;border-radius:15px;margin-bottom:14px;color:var(--royal);background:var(--surface);border:1px solid var(--line);box-shadow:none;}
+.dial-emblem svg {width:26px;height:26px;}
+.dial-title,.dial[data-state="busy"] .dial-title {font-size:22px;color:var(--ink);letter-spacing:-.025em;}
+.dial-sub {color:var(--mute);max-width:100%;margin:5px 0 0;}
+.pick-row {justify-content:center;margin:12px 0 0;}
+.pill-btn,.chip-act {background:var(--surface);border-color:var(--line);color:var(--ink-2);border-radius:9px;min-height:40px;}
+.pill-btn:hover,.chip-act:hover {background:var(--surface-3);}
+.flow-actions {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding-top:15px;border-top:1px solid var(--line);}
+.flow-format {color:var(--mute);font:650 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;}
+.next-btn,.back-btn {display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:43px;border-radius:9px;padding:7px 14px;font-size:13px;font-weight:690;}
+.next-btn {background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);}
+.next-btn svg {transform:rotate(-90deg);}
+.next-btn:hover:not(:disabled) {background:var(--accent-hover);}
+.next-btn:disabled {background:var(--surface-3);border-color:var(--line);color:var(--mute);}
+.back-btn {border:1px solid var(--line);color:var(--ink-2);background:var(--surface);}
+.back-btn:hover:not(:disabled) {background:var(--surface-3);}
+.back-btn svg {transform:rotate(90deg);}
+.credential-context {display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:space-between;margin:0 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+.credential-selection {display:flex;align-items:center;gap:6px;min-width:0;color:var(--mute);font-size:12px;overflow-wrap:anywhere;}
+.credential-selection svg {color:var(--royal);}
+.credential-form {max-width:560px;margin:0 auto;}
+.sec-title {margin:0 0 16px;}
+.sec-title h2 {font-size:clamp(23px,3vw,34px);}
+.inp-wrap input,.filter-wrap input {background:var(--surface-2);}
+.field-top label {color:var(--ink);}
+.cta-btn,.zip-btn {background:var(--accent);color:var(--accent-ink);box-shadow:none;border:0;}
+.busy-panel {padding:10px 12px;margin:12px 0 0;background:var(--accent-soft);border:1px solid var(--line);border-radius:9px;}
+.busy-panel p {margin:0 0 5px;color:var(--ink);font-size:12px;font-weight:650;}
+.busy-panel progress {display:block;width:100%;height:7px;accent-color:var(--accent);}
+.footbar {margin:14px 0 0;padding:12px 0 0;color:var(--mute);}
+@media (max-width:740px) {
+  body {padding:14px 13px 24px;}
+  .topbar {min-height:46px;margin:0 0 13px;padding-bottom:10px;}
+  .brand {gap:8px;}
+  .brand-note {font-size:8px;}
+  .crest {width:34px;height:34px;}
+  .journey {grid-template-columns:minmax(0,1fr);gap:11px;}
+  .journey-rail {padding:7px;}
+  .rail-kicker,.rail-note {display:none;}
+  .mode-switch {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;}
+  .mode-switch button {min-height:45px;padding:6px 8px;}
+  .mode-switch button small {display:none;}
+  .workflow {margin-bottom:10px;gap:7px;}
+  .workflow .flow-line {width:17px;}
+  .col-stage,.col-ctrl {padding:15px;}
+  .stage-head {margin:0 0 14px;}
+  .dial {min-height:177px;}
+  .dial-title {font-size:19px;}
+  .dial-emblem {width:45px;height:45px;margin-bottom:9px;}
+  .flow-actions {gap:6px;margin-top:13px;padding-top:12px;}
+  .next-btn {min-width:136px;}
+}
+@media (max-width:390px) {
+  .flow-format {letter-spacing:.025em;font-size:9px;}
+  .pick-row {gap:6px;}
+}
+body {
+  padding-left:max(24px,env(safe-area-inset-left));
+  padding-right:max(24px,env(safe-area-inset-right));
+  padding-bottom:max(24px,calc(env(safe-area-inset-bottom) + 10px));
+}
+.mobile-file-title,.mobile-file-sub {display:none;}
+.mobile-notice,.save-card,.mobile-help {
+  margin:12px 0; border:1px solid var(--line); background:var(--surface);
+  color:var(--ink); border-radius:12px; padding:13px;
+}
+.mobile-notice {border-color:var(--warn);background:var(--warn-soft);}
+.mobile-notice p,.save-card p,.mobile-help p {font-size:13px;color:var(--ink-2);margin:5px 0 0;line-height:1.55;}
+.mobile-notice strong,.save-card strong {font-size:14px;}
+.save-card p {overflow-wrap:anywhere;}
+.save-buttons {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center;}
+.save-link,.share-btn,.forget-save {
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:7px 11px;text-align:center;border-radius:8px;font-size:13px;font-weight:690;text-decoration:none;
+}
+.save-link {background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);}
+.share-btn,.forget-save {background:var(--surface-2);color:var(--ink);border:1px solid var(--line-strong);}
+.save-link:hover {background:var(--accent-hover);color:var(--accent-ink);}
+.mobile-help {margin:14px 0 0;}
+.mobile-help summary {min-height:38px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:690;}
+.mobile-help summary::before {content:'+';color:var(--accent);text-align:center;min-width:16px;}
+.mobile-help[open] summary::before {content:'−';}
+.mobile-help ul {margin:4px 0 3px;padding-left:19px;color:var(--ink-2);font-size:13px;line-height:1.6;}
+.mobile-help li+li {margin-top:5px;}
+:root[data-touch="true"] {scroll-padding:20px 0 calc(18px + env(safe-area-inset-bottom));}
+:root[data-touch="true"] #pickEnc label[for="fFolder"] {display:none;}
+:root[data-no-directory="true"] #pickEnc label[for="fFolder"] {display:none;}
+:root[data-touch="true"] .dial[data-state="idle"] :is(.dial-title,.dial-sub) {display:none;}
+:root[data-touch="true"] .dial[data-state="idle"] .mobile-file-title {
+  display:block;font-size:19px;font-weight:690;color:var(--ink);letter-spacing:-.02em;
+}
+:root[data-touch="true"] .dial[data-state="idle"] .mobile-file-sub {
+  display:block;font-size:13px;color:var(--mute);margin-top:5px;line-height:1.45;
+}
+:root[data-touch="true"] .dial,.file-control {touch-action:manipulation;}
+:root[data-touch="true"] :is(.top-actions .icon-btn,.mode-switch button,.pill-btn,.chip-act,.adv-box summary,.next-btn,.back-btn,.eye-btn,.zip-btn,.dl-mini,.mobile-help summary){min-height:44px;}
+:root[data-touch="true"] .eye-btn {min-width:44px;}
+:root[data-touch="true"] .inp-wrap input[type="password"],
+:root[data-touch="true"] .inp-wrap input[type="text"] {min-height:49px;padding-right:54px;font-size:16px;}
+:root[data-touch="true"] :is(.inp-wrap,#journeyNext,#btnGo,.save-card) {scroll-margin-block:20px;}
+:root[data-touch="false"] #mobileHelp:not([open]) {background:transparent;}
+@media (max-width:740px) {
+  body {
+    padding:14px max(13px,env(safe-area-inset-right))
+      max(24px,calc(env(safe-area-inset-bottom) + 10px)) max(13px,env(safe-area-inset-left));
+  }
+  .save-link,.share-btn {flex:1 1 124px;}
+  .save-buttons {align-items:stretch;}
+  .forget-save {flex:1 1 100%;min-height:40px;}
+}
+@media (max-width:350px) {
+  :root[data-touch="true"] .inp-wrap input[type="password"],
+  :root[data-touch="true"] .inp-wrap input[type="text"] {padding-left:9px;}
+}
+/* Keep controls in document flow; let content wrap before it can collide. */
+:root { --tap: 44px; }
+.shell,.journey-main,.journey-rail,.vault-card,.col-stage,.col-ctrl,.credential-form,
+.staging-box,.vault-out,.gen-drawer,.adv-box,.adv-body,.status-body,.save-card,.mobile-help {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.field-top,.mini-tools,.meter-caption,.gen-bar,.gen-actions,.staging-head,.vault-out-head,
+.credential-context,.flow-actions,.save-buttons,.pick-row,.top-actions {flex-wrap:wrap;}
+.field-top > *, .staging-head > *, .vault-out-head > *, .credential-context > *, .flow-actions > *,
+.save-buttons > *, .status-body > *, .mobile-help > *, .meter-caption > *, .mini-tools > * {
+  min-inline-size:0;
+  max-inline-size:100%;
+}
+:where(.brand-txt,.pill-btn,.chip-act,.stage-head,.dial-center,.sec-title,.field-top,
+.advanced,.adv-sum-left,.adv-row-label,.flow-actions,.staging-head,.credential-context,
+.vault-out-head,.status-body,.save-card,.mobile-help,.footbar,.mode-switch button span) {
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+:where(.pill-btn,.chip-act,.adv-sum-left,.field-top) span {min-inline-size:0;}
+:where(.icon-btn,.pill-btn,.chip-act,.mode-switch button,.next-btn,.back-btn,.save-link,
+.share-btn,.forget-save,.cta-btn,.zip-btn,.dl-mini,.seg-3 button,.gen-modes button) {
+  max-inline-size:100%;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+:where(.chip-act,.pill-btn,.mode-switch button,.back-btn,.next-btn,.zip-btn,.cta-btn) svg {
+  flex:none;
+}
+.credential-selection,.verified-tag,.foot-warn {min-inline-size:0;}
+.credential-selection span,.verified-tag span,.foot-warn span {min-inline-size:0;overflow-wrap:anywhere;}
+.verified-tag {max-inline-size:100%;}
+.wipe-timer,.flow-format {white-space:normal;overflow-wrap:anywhere;}
+.stage-head h2,.sec-title h2,.dial-title,.dial-sub,.mobile-file-title,.mobile-file-sub {
+  min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere;
+}
+@media (max-width:760px), (max-height:490px) and (hover:none) {
+  body {padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right));}
+  .topbar {flex-wrap:wrap;gap:8px;align-items:center;}
+  .brand {flex:1 1 124px;}
+  .brand-txt {min-inline-size:0;}
+  .brand-note {white-space:normal;overflow-wrap:anywhere;}
+  .top-actions {flex:0 1 auto;max-inline-size:100%;gap:6px;justify-content:flex-end;margin-left:auto;}
+  .top-actions .badge-airgap {display:none;}
+  .top-actions .icon-btn {min-inline-size:var(--tap);min-block-size:var(--tap);width:auto;height:auto;gap:5px;padding:7px;}
+  .top-actions .icon-btn span {display:none;}
+  .journey {grid-template-columns:minmax(0,1fr);gap:10px;}
+  .journey-rail {padding:7px;}
+  .rail-kicker,.rail-note {display:none;}
+  .mode-switch,.gen-modes,.seg-3 {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));
+    gap:6px;
+    min-inline-size:0;
+    max-inline-size:100%;
+  }
+  .mode-switch button {grid-template-columns:auto minmax(0,1fr);min-block-size:var(--tap);padding:8px;}
+  .mode-switch button small {display:none;}
+  .workflow {flex-wrap:wrap;gap:6px;min-inline-size:0;margin-bottom:10px;}
+  .workflow li {min-inline-size:0;gap:5px;max-inline-size:100%;overflow-wrap:anywhere;}
+  .workflow .flow-line {width:15px;flex:none;}
+  .col-stage,.col-ctrl {padding:clamp(10px,4vw,16px);}
+  .dial {padding:14px 9px;min-block-size:152px;}
+  .dial-title,.mobile-file-title,.mobile-file-sub {max-inline-size:100%;overflow-wrap:anywhere;}
+  .pick-row,.save-buttons,.gen-actions {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));
+    gap:7px;
+  }
+  .pick-row .pill-btn,.gen-actions .chip-act,.save-buttons > * {justify-content:center;text-align:center;min-block-size:var(--tap);}
+  .flow-actions .next-btn {min-inline-size:min(100%,8rem);flex:0 1 auto;}
+  .flow-format {flex:1 1 7rem;}
+  .sec-title {display:block;}
+  .credential-context {gap:8px;}
+  .credential-selection {flex:1 1 7rem;justify-content:flex-end;}
+  .field-top {align-items:center;gap:5px 8px;}
+  .field-top > label {flex:1 1 auto;}
+  .field-top .mini-tools {margin-left:auto;}
+  .inp-wrap {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    align-items:center;
+    border:1px solid var(--line-strong);
+    background:var(--surface-2);
+    border-radius:8px;
+    min-inline-size:0;
+  }
+  .inp-wrap:focus-within {outline:2px solid var(--accent);outline-offset:1px;}
+  .inp-wrap input,.inp-wrap input[type="password"],.inp-wrap input[type="text"],.inp-wrap input:focus {
+    min-inline-size:0;max-inline-size:100%;width:100%;border:0;background:transparent;
+    border-radius:7px 0 0 7px;box-shadow:none;padding:10px;min-block-size:49px;outline:none;
+  }
+  .inp-wrap .inp-end {position:static;inset:auto;transform:none;width:auto;height:auto;padding:2px;}
+  .inp-wrap .eye-btn {width:var(--tap);height:var(--tap);flex:none;}
+  .adv-box summary {align-items:center;gap:5px;min-block-size:var(--tap);padding:8px;}
+  .adv-sum-left {gap:6px;flex:1 1 auto;min-inline-size:0;}
+  .adv-sum-left > span {min-inline-size:0;overflow-wrap:anywhere;}
+  .adv-body,.gen-drawer {padding:9px;min-inline-size:0;}
+  .seg-3 button,.gen-modes button {min-block-size:var(--tap);min-inline-size:0;padding:7px;}
+  .gen-modes {width:100%;}
+  .gen-bar #btnRegen {min-block-size:var(--tap);width:100%;justify-content:center;}
+  .keyfile-bar {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.3rem),1fr));gap:7px;}
+  .keyfile-bar .kf-pill {grid-column:1 / -1;min-inline-size:0;max-inline-size:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;}
+  .keyfile-bar .kf-name {white-space:normal;overflow-wrap:anywhere;}
+  .keyfile-bar .chip-act {justify-content:center;text-align:center;}
+  .chk-row {gap:8px;align-items:center;}
+  .chk-row > span {min-inline-size:0;overflow-wrap:anywhere;}
+  .chk-row .switch-inp {flex:0 0 auto;min-inline-size:38px;margin-inline:0;}
+  .rm-btn,.dl-mini {min-inline-size:var(--tap);min-block-size:var(--tap);height:auto;}
+  .file-list {max-block-size:235px;overflow-x:hidden;}
+  .file-list li {
+    display:grid;
+    grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"ico name button" ". size button";
+    gap:3px 6px;padding:7px;
+  }
+  .file-list .f-ico {grid-area:ico;}
+  .file-list .f-name {grid-area:name;white-space:normal;overflow-wrap:anywhere;line-height:1.28;}
+  .file-list .f-size {grid-area:size;white-space:normal;overflow-wrap:anywhere;}
+  .file-list li > :is(.dl-mini,.rm-btn) {grid-area:button;align-self:center;max-inline-size: min(28vw, 8rem);}
+  .status-banner {display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px;margin:12px 0;}
+  .status-body .st-act {max-inline-size:100%;min-block-size:var(--tap);white-space:normal;overflow-wrap:anywhere;}
+  .forget-save {grid-column:1 / -1;}
+  .cta-btn,.zip-btn {width:100%;height:auto;min-block-size:48px;line-height:1.28;text-align:center;padding:11px 9px;}
+}
+@media (max-width:320px) {
+  .flow-actions,.credential-context {display:grid;grid-template-columns:minmax(0,1fr);}
+  .flow-actions .next-btn {width:100%;}
+  .credential-selection {justify-content:flex-start;}
+  .save-buttons {grid-template-columns:minmax(0,1fr);}
+  .staging-head,.vault-out-head {justify-content:flex-start;}
+}
+@media (max-width:760px), (max-height:490px) and (hover:none) {
+  .keyfile-bar {grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));}
+  .adv-sum-left {display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:7px;row-gap:4px;}
+  .adv-sum-left .adv-badge {grid-column:2;justify-self:start;}
+}
 </style>
 </head>
 <body>
@@ -1571,7 +1888,7 @@ body { justify-content: flex-start; background: var(--bg); padding: 22px 24px 32
         <svg class="ico"><use href="#i-crest"/></svg>
       </div>
       <div class="brand-txt">
-        <h1>Aegiron</h1>
+        <h1>Aegiron</h1><span class="brand-note">Cassaforte personale</span>
         
       </div>
     </div>
@@ -1591,30 +1908,38 @@ body { justify-content: flex-start; background: var(--bg); padding: 22px 24px 32
     </div>
   </header>
 
-  <section class="workspace-intro" aria-labelledby="workspace-title">
-    <p class="workspace-kicker">Cassaforte locale</p>
-    <h2 id="workspace-title">Proteggi i tuoi file.</h2>
-    <p>Cifra file e cartelle direttamente nel browser. Nessun caricamento online.</p>
-  </section>
-
-  <main class="vault-card">
-    <div class="workspace-toolbar">
+  <noscript><p class="mobile-notice">Per usare Aegiron, apri la pagina nel browser con JavaScript attivo.</p></noscript>
+  <div class="mobile-notice" id="compatNotice" role="alert" tabindex="-1" hidden>
+    <strong>Questa anteprima non può cifrare i file.</strong>
+    <p>Apri Aegiron in Chrome su Android o in Safari su iPhone. Usa un indirizzo HTTPS per la versione online. Il lettore dentro un’app potrebbe non supportare la cifratura del browser.</p>
+  </div>
+  <div class="journey">
+    <aside class="journey-rail" aria-label="Operazione">
+      <p class="rail-kicker">Operazione</p>
       <div class="mode-switch" role="group" aria-label="Modalità operativa">
         <button id="mEnc" type="button" aria-pressed="true">
           <svg class="ico"><use href="#i-lock"/></svg>
-          <span>Cifra file</span>
+          <span>Cifra file<small>Crea un nuovo archivio</small></span>
         </button>
         <button id="mDec" type="button" aria-pressed="false">
           <svg class="ico"><use href="#i-unlock"/></svg>
-          <span>Apri archivio</span>
+          <span>Apri archivio<small>Riprendi i tuoi file</small></span>
         </button>
       </div>
-      <span class="archive-format">FORMATO .AEGIRON</span>
-    </div>
-    <section class="col-stage" aria-label="Area selezione file">
+      <p class="rail-note"><strong>Solo sul dispositivo.</strong>I file e le password vengono elaborati qui, nel browser.</p>
+    </aside>
+    <div class="journey-main">
+      <ol class="workflow" aria-label="Passaggi">
+        <li id="flowStepFiles" aria-current="step"><span class="badge-number" aria-hidden="true">1</span> File</li>
+        <li class="flow-line" aria-hidden="true"></li>
+        <li id="flowStepPassword"><span class="badge-number" aria-hidden="true">2</span> Password</li>
+      </ol>
+      <main class="vault-card">
+    <section class="col-stage" id="journeyFiles" aria-labelledby="flowHeadline">
       <div class="stage-head">
-        <p class="step-label">01 / File</p>
-        <h2>Seleziona i file</h2>
+        <p class="card-kicker">Area file</p>
+        <h2 id="flowHeadline" tabindex="-1">Cifra i tuoi file.</h2>
+        <p id="flowIntro">Scegli uno o più file, oppure una cartella intera.</p>
       </div>
       <div class="stage-wrap">
         <button class="dial" id="dial" type="button" data-state="idle" aria-live="polite">
@@ -1634,6 +1959,8 @@ body { justify-content: flex-start; background: var(--bg); padding: 22px 24px 32
             </span>
             <span class="dial-title" id="dTitle">Trascina qui</span>
             <span class="dial-sub" id="dSub">file, archivi ZIP o intere cartelle</span>
+            <span class="mobile-file-title" id="mobilePickTitle">Tocca per scegliere i file</span>
+            <span class="mobile-file-sub" id="mobilePickSub">Per una cartella, seleziona più file oppure usa uno ZIP.</span>
           </span>
         </button>
       </div>
@@ -1652,7 +1979,7 @@ body { justify-content: flex-start; background: var(--bg); padding: 22px 24px 32
         <label class="pill-btn" for="fDec">
           <svg class="ico"><use href="#i-unlock"/></svg>
           <span>Scegli archivio .aegiron</span>
-        <input type="file" class="file-control" aria-label="Scegli archivio .aegiron" id="fDec" accept=".aegiron,application/octet-stream"></label>
+        <input type="file" class="file-control" aria-label="Scegli archivio .aegiron" id="fDec"></label>
       </div>
 
 
@@ -1663,13 +1990,25 @@ body { justify-content: flex-start; background: var(--bg); padding: 22px 24px 32
         </div>
         <ul class="file-list" id="stagingList"></ul>
       </div>
+      <div class="flow-actions">
+        <span class="flow-format">Archivio .aegiron</span>
+        <button class="next-btn" id="journeyNext" type="button" disabled>
+          Continua <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg>
+        </button>
+      </div>
     </section>
 
-    <section class="col-ctrl" aria-label="Credenziali e protezione">
-      <div>
+    <section class="col-ctrl" id="journeyCredentials" aria-labelledby="ctrlHeading" hidden>
+      <div class="credential-context">
+        <button class="back-btn" id="journeyBack" type="button">
+          <svg class="ico" aria-hidden="true"><use href="#i-chev"/></svg> Modifica file
+        </button>
+        <span class="credential-selection"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg><span id="journeySelection"></span></span>
+      </div>
+      <div class="credential-form">
         <div class="sec-title">
-          <p class="step-label">02 / Password</p>
-          <h2 id="ctrlHeading">Credenziali di protezione</h2>
+          <p class="card-kicker">La chiave dell’archivio</p>
+          <h2 id="ctrlHeading" tabindex="-1">Credenziali di protezione</h2>
           <span id="ctrlSub">La password è necessaria per riaprire l’archivio.</span>
         </div>
 
@@ -1709,7 +2048,7 @@ body { justify-content: flex-start; background: var(--bg); padding: 22px 24px 32
           </div>
 
           <div class="inp-wrap">
-            <input id="pw" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="Almeno 10 caratteri consigliati">
+            <input id="pw" type="password" enterkeyhint="next" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="Almeno 10 caratteri consigliati">
             <div class="inp-end">
               <button class="eye-btn" type="button" data-eye="pw" aria-label="Mostra o nascondi password" title="Mostra / Nascondi">
                 <svg class="ico"><use href="#i-eye"/></svg>
@@ -1734,7 +2073,7 @@ body { justify-content: flex-start; background: var(--bg); padding: 22px 24px 32
             <span class="match-pill" id="matchPill" hidden></span>
           </div>
           <div class="inp-wrap">
-            <input id="pw2" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="Ripeti esattamente la password">
+            <input id="pw2" type="password" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" placeholder="Ripeti esattamente la password">
             <div class="inp-end">
               <button class="eye-btn" type="button" data-eye="pw2" aria-label="Mostra o nascondi conferma" title="Mostra / Nascondi">
                 <svg class="ico"><use href="#i-eye"/></svg>
@@ -1798,15 +2137,9 @@ body { justify-content: flex-start; background: var(--bg); padding: 22px 24px 32
           <span id="goLbl">Cifra e scarica archivio</span>
         </button>
 
-        <div class="status-banner" id="statusBox" role="status" hidden>
-          <svg class="ico st-ico"><use id="stUse" href="#i-shield-ok"/></svg>
-          <div class="status-body">
-            <b id="stTitle"></b>
-            <span id="stText"></span>
-            <div id="stActWrap" hidden>
-              <button type="button" class="st-act" id="stActBtn"></button>
-            </div>
-          </div>
+        <div class="busy-panel" id="journeyBusy" hidden>
+          <p id="journeyBusyText">Operazione in corso</p>
+          <progress id="journeyMeter" aria-label="Avanzamento" max="100" value="0"></progress>
         </div>
 
         <div class="vault-out" id="vaultOut" hidden>
@@ -1830,7 +2163,43 @@ body { justify-content: flex-start; background: var(--bg); padding: 22px 24px 32
         </div>
       </div>
     </section>
-  </main>
+        <section class="save-card" id="mobileSave" aria-labelledby="saveTitle" hidden>
+          <strong id="saveTitle" tabindex="-1">Archivio pronto</strong>
+          <p id="saveFileName"></p>
+          <p id="saveHint">Scegli dove tenere il file.</p>
+          <div class="save-buttons">
+            <a class="save-link" id="saveLink">Scarica archivio</a>
+            <button type="button" class="share-btn" id="shareArchive" hidden>Salva o condividi</button>
+            <button type="button" class="forget-save" id="forgetSave">Chiudi</button>
+          </div>
+          <p id="saveFeedback" role="status"></p>
+        </section>
+
+        <div class="status-banner" id="statusBox" role="status" hidden>
+          <svg class="ico st-ico"><use id="stUse" href="#i-shield-ok"/></svg>
+          <div class="status-body">
+            <b id="stTitle"></b>
+            <span id="stText"></span>
+            <div id="stActWrap" hidden>
+              <button type="button" class="st-act" id="stActBtn"></button>
+            </div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <details class="mobile-help" id="mobileHelp">
+    <summary>Uso da telefono e compatibilità</summary>
+    <ul>
+      <li><b>Android:</b> apri la pagina in Chrome. Seleziona i file dal gestore del telefono e cerca gli archivi salvati in Download.</li>
+      <li><b>iPhone:</b> apri la pagina in Safari. Scegli i documenti da File e cerca gli archivi scaricati nell’app File. Se compare <b>Salva o condividi</b>, puoi usare il menu del telefono per scegliere la destinazione.</li>
+      <li><b>Cartelle e file grandi:</b> su mobile seleziona più file o crea prima uno ZIP. Per archivi grandi, prova un campione: il browser può esaurire la memoria. Tieni aperta la scheda fino al salvataggio.</li>
+      <li><b>Sito e file locale:</b> online serve HTTPS. Se l’anteprima di un’app non esegue il file HTML, apri la pagina HTTPS nel browser, non nella chat o nel visualizzatore.</li>
+      <li><b>Salvataggio:</b> per un nuovo archivio o ZIP, tocca <b>Scarica</b> quando è pronto. Conserva l’eventuale file chiave separatamente.</li>
+    </ul>
+  </details>
 
   <footer class="footbar">
     <span class="foot-warn">
@@ -2465,7 +2834,8 @@ body { justify-content: flex-start; background: var(--bg); padding: 22px 24px 32
     activeUrls.clear();
   }
 
-  function downloadBlob(blob, filename) {
+  function downloadBlob(blob, filename, kind) {
+    if (kind && window.aegironMobileOffer?.(blob, filename, kind)) return true;
     const url = URL.createObjectURL(blob);
     registerUrl(url);
     const a = document.createElement('a');
@@ -3067,19 +3437,23 @@ body { justify-content: flex-start; background: var(--bg); padding: 22px 24px 32
         onWorkProgress(0.02, 'Inizializzazione…');
         const outBlob = await encryptArchive(staged, pw, { level: protLevel, keyfile: keyfileBlob }, onWorkProgress);
         const outName = computeOutFilename();
-        downloadBlob(outBlob, outName);
+        const manualSave = downloadBlob(outBlob, outName, 'archive');
         setProgressVisual(1);
         setDial('done', 'Protetto', outName, '#i-shield-ok');
         showStatus(
           'ok',
           'Archivio generato (' + fmtSize(outBlob.size) + ').',
-          'Il download è stato avviato. Custodisci con cura le credenziali.',
-          'Scarica di nuovo',
-          () => downloadBlob(outBlob, outName)
+          manualSave ? 'Usa il pulsante Scarica archivio per salvarlo sul telefono.' : 'Il download è stato avviato. Custodisci con cura le credenziali.',
+          manualSave ? null : 'Scarica di nuovo',
+          manualSave ? null : () => downloadBlob(outBlob, outName)
         );
-      } catch (_) {
+      } catch (error) {
         setDial('error', 'Interrotto', 'Operazione non completata', '#i-alert');
-        showStatus('err', 'Impossibile completare la protezione.', 'Verifica la memoria disponibile sul dispositivo e riprova.');
+        if (error?.name === 'NotReadableError') {
+          showStatus('err', 'Un file non è più leggibile.', 'Salvalo prima sul dispositivo, poi selezionalo di nuovo dall’app File o Download.');
+        } else {
+          showStatus('err', 'Impossibile completare la protezione.', 'Verifica la memoria disponibile sul dispositivo e riprova.');
+        }
       } finally {
         setBusyState(false);
       }
@@ -3195,7 +3569,7 @@ body { justify-content: flex-start; background: var(--bg); padding: 22px 24px 32
     try {
       setBusyState(true);
       const z = await makeZip(decItems);
-      downloadBlob(z, decBase + '.zip');
+      downloadBlob(z, decBase + '.zip', 'zip');
     } catch (_) {
       showStatus('err', 'Creazione ZIP non riuscita.', 'Scarica i singoli elementi dall’elenco.');
     } finally {
@@ -3204,6 +3578,193 @@ body { justify-content: flex-start; background: var(--bg); padding: 22px 24px 32
   });
 
   setMode('enc');
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const get=id=>document.getElementById(id);
+  const stage=get('journeyFiles'), credentials=get('journeyCredentials');
+  const next=get('journeyNext'), back=get('journeyBack');
+  const dial=get('dial'), enc=get('mEnc'), dec=get('mDec');
+  const headline=get('flowHeadline'), intro=get('flowIntro');
+  const numberFiles=get('flowStepFiles'), numberPassword=get('flowStepPassword');
+  const busyPanel=get('journeyBusy'), meter=get('journeyMeter');
+  let step='files', decReady=false, archiveLabel='';
+  const isDecrypt=()=>dec.getAttribute('aria-pressed')==='true';
+  const isBusy=()=>dial.dataset.state==='busy'||get('btnGo').disabled;
+  const selected=()=>isDecrypt() ? decReady && (
+    get('statusBox').hidden || get('stTitle').textContent!=='Formato non riconosciuto.'
+  ) : !get('stagingBox').hidden;
+  function render() {
+    if(isDecrypt()){
+      const state=dial.dataset.state;
+      if(state==='idle'){decReady=false;archiveLabel='';}
+      if(state==='ready'){decReady=true;archiveLabel=get('dTitle').textContent;}
+    }
+    stage.hidden=step!=='files';
+    credentials.hidden=step!=='password';
+    (step==='files'?numberFiles:numberPassword).setAttribute('aria-current','step');
+    (step==='files'?numberPassword:numberFiles).removeAttribute('aria-current');
+    next.disabled=!selected() || isBusy();
+    back.disabled=isBusy();
+    headline.textContent=isDecrypt()?'Apri un archivio.':'Cifra i tuoi file.';
+    intro.textContent=isDecrypt()?'Seleziona il file .aegiron da aprire.':
+      document.documentElement.dataset.touch==='true'?'Seleziona uno o più file dal telefono.':'Scegli uno o più file, oppure una cartella intera.';
+    const sub=get('dSub').textContent;
+    if(step==='files' && selected()) {
+      get('journeySelection').textContent=isDecrypt()?archiveLabel:get('stagingSum').textContent;
+    }
+    busyPanel.hidden=!isBusy();
+    const progress=parseInt(get('dTitle').textContent,10);
+    if(isBusy()&&Number.isFinite(progress)){
+      meter.value=Math.max(0,Math.min(100,progress));
+      get('journeyBusyText').textContent=sub+' · '+meter.value+'%';
+    }
+  }
+  function show(value,focus=true){
+    if(isBusy())return;
+    if(value==='password'&&!selected())return;
+    if(value==='password')get('journeySelection').textContent=isDecrypt()?archiveLabel:get('stagingSum').textContent;
+    step=value;render();
+    if(focus){
+      const target=value==='files'?headline:get('ctrlHeading');
+      target.focus({preventScroll:true});
+      const top=Math.max(0,target.getBoundingClientRect().top+window.scrollY-75);
+      if(window.innerWidth<=740||target.getBoundingClientRect().top<0) window.scrollTo({top,behavior:'instant'});
+    }
+  }
+  next.addEventListener('click',()=>show('password'));
+  back.addEventListener('click',()=>show('files'));
+  enc.addEventListener('click',()=>show('files',false));
+  dec.addEventListener('click',()=>show('files',false));
+  get('btnWipe').addEventListener('click',()=>{if(!isBusy())show('files',false);});
+  new MutationObserver(render).observe(dial,{attributes:true,attributeFilter:['data-state'],childList:true,subtree:true,characterData:true});
+  new MutationObserver(render).observe(get('btnGo'),{attributes:true,attributeFilter:['disabled']});
+  new MutationObserver(render).observe(get('stagingBox'),{attributes:true,attributeFilter:['hidden']});
+  new MutationObserver(render).observe(get('statusBox'),{attributes:true,childList:true,subtree:true,characterData:true});
+  document.addEventListener('keydown',event=>{
+    if(step==='files'&&(event.ctrlKey||event.metaKey)&&event.key==='Enter'){
+      event.preventDefault();event.stopImmediatePropagation();
+      if(!next.disabled)show('password');
+    }
+  },true);
+  document.addEventListener('aegiron-touch-change',render);
+  if(document.documentElement.dataset.theme==='dark') get('btnTheme').click();
+  render();
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const get=id=>document.getElementById(id);
+  const root=document.documentElement;
+  const coarse=matchMedia('(pointer: coarse)');
+  const hasTouchInput=coarse.matches||navigator.maxTouchPoints>0;
+  const hasTouch=()=>coarse.matches||(hasTouchInput&&matchMedia('(max-width: 1100px)').matches);
+  const enc=get('mEnc'), dec=get('mDec'), submit=get('btnGo'), step1=get('journeyFiles');
+  const ready=window.isSecureContext && !!window.crypto?.subtle && typeof window.crypto.getRandomValues==='function';
+  const notice=get('compatNotice');
+  const out=get('mobileSave'), dl=get('saveLink'), share=get('shareArchive');
+  let file=null, expiry=0, timer=0, url=null, type=null;
+  function refreshTouch() {
+    root.dataset.touch=String(hasTouch());
+    document.dispatchEvent(new Event('aegiron-touch-change'));
+    root.dataset.noDirectory=String(!('webkitdirectory' in get('fFolder')));
+  }
+  refreshTouch();
+  coarse.addEventListener?.('change',refreshTouch);
+  window.addEventListener('resize',refreshTouch,{passive:true});
+  if(!ready) {
+    notice.hidden=false;
+    submit.setAttribute('aria-disabled','true');
+    for(const trigger of [get('journeyNext'),submit]){
+      trigger.addEventListener('click',e=>{
+        e.preventDefault();e.stopImmediatePropagation();
+        notice.focus({preventScroll:true});notice.scrollIntoView({block:'center'});
+      },true);
+    }
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){
+        e.preventDefault();e.stopImmediatePropagation();notice.focus({preventScroll:true});
+        notice.scrollIntoView({block:'center'});
+      }
+    },true);
+  }
+  function isDecrypt(){return dec.getAttribute('aria-pressed')==='true';}
+  function updateCopy() {
+    get('mobilePickTitle').textContent=isDecrypt()?'Tocca per scegliere l’archivio':'Tocca per scegliere i file';
+    get('mobilePickSub').textContent=isDecrypt()?'Se non appare, cercalo in Download o nell’app File.':'Per una cartella, usa un archivio ZIP.';
+    get('pw').setAttribute('enterkeyhint',isDecrypt()?'done':'next');
+  }
+  enc.addEventListener('click', updateCopy);
+  dec.addEventListener('click', updateCopy);
+  updateCopy();
+  for(const id of ['pw','pw2']) get(id).addEventListener('keydown',e=>{
+    if(!hasTouch()||e.key!=='Enter'||e.isComposing||e.ctrlKey||e.metaKey||!ready||step1.hidden===false||submit.disabled)return;
+    e.preventDefault();
+    if(id==='pw'&&!isDecrypt())get('pw2').focus();
+    else { e.currentTarget.blur();submit.click(); }
+  });
+  const clean=()=>{
+    clearTimeout(timer);
+    if(url)URL.revokeObjectURL(url);
+    [file,url,type]=[null,null,null];
+    expiry=0;
+    dl.removeAttribute('href');
+    dl.removeAttribute('download');
+    get('saveFileName').textContent='';
+    get('saveFeedback').textContent='';
+    share.hidden=true;
+    out.hidden=true;
+  };
+  window.aegironMobileOffer=(blob,name,kind)=>{
+    if(!hasTouch()||!('download' in dl)||!['archive','zip'].includes(kind))return false;
+    clean();
+    type=kind;
+    url=URL.createObjectURL(blob);
+    dl.href=url;
+    dl.download=name;
+    dl.textContent=kind==='archive'?'Scarica archivio':'Scarica ZIP';
+    get('saveTitle').textContent=kind==='archive'?'Archivio pronto':'ZIP pronto';
+    get('saveFileName').textContent=name;
+    get('saveHint').textContent='Il file non è ancora stato salvato. Scegli dove tenerlo.';
+    if(kind==='archive'&&ready&&typeof navigator.canShare==='function'&&typeof navigator.share==='function') {
+      try {
+        file=new File([blob],name,{type:'application/octet-stream'});
+        share.hidden=!navigator.canShare({files:[file]});
+        if(share.hidden)file=null;
+      } catch (_) { file=null;share.hidden=true; }
+    }
+    expiry=Date.now()+(kind==='zip'?90000:300000);
+    timer=setTimeout(clean,expiry-Date.now());
+    out.hidden=false;
+    if(document.visibilityState==='visible'){
+      get('saveTitle').focus({preventScroll:true});
+      out.scrollIntoView({block:'nearest'});
+    }
+    return true;
+  };
+  dl.addEventListener('click',e=>{
+    if(expiry&&Date.now()>=expiry){e.preventDefault();clean();return;}
+    get('saveHint').textContent='Puoi scaricare di nuovo il file da qui.';
+    get('saveFeedback').textContent='Controlla Download o l’app File per verificare il salvataggio.';
+  });
+  share.addEventListener('click',async()=>{
+    if(!file||Date.now()>=expiry){clean();return;}
+    try { await navigator.share({files:[file]}); }
+    catch (e) {
+      if(e?.name!=='AbortError'&&!out.hidden)get('saveFeedback').textContent='Condivisione non disponibile. Usa Scarica archivio.';
+    }
+  });
+  get('forgetSave').addEventListener('click',clean);
+  get('btnWipe').addEventListener('click',clean);
+  enc.addEventListener('click',()=>{if(type==='zip')clean();});
+  dec.addEventListener('click',()=>{if(type==='zip')clean();});
+  window.addEventListener('pagehide',clean);
+  document.addEventListener('visibilitychange',()=>{if(expiry&&Date.now()>=expiry)clean();});
+  new MutationObserver(()=>{if(type==='zip'&&get('vaultOut').hidden)clean();})
+    .observe(get('vaultOut'),{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 </body>
