@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Recupera file · Aegiron</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#100d1c;color:#f5eefc;font:1rem/1.55 system-ui,sans-serif}
+main{width:min(100%,47rem);margin:auto;padding:clamp(1rem,5vw,3rem)}header{margin-bottom:1.75rem}h1{font-size:clamp(1.7rem,6vw,2.7rem);line-height:1.1;margin:.75rem 0}h2{font-size:1.15rem}a{color:#e2c6ff}p{margin:.65rem 0}section{border:1px solid #55416c;border-radius:1rem;background:#1e172c;padding:clamp(.85rem,4vw,1.35rem);margin-block:1rem;overflow-wrap:anywhere}input{display:block;width:100%;margin-block:1rem;color:inherit;font:inherit}button,.download{font:inherit;font-weight:650;color:#1a1025;background:#dec2ff;border:0;border-radius:.65rem;padding:.7rem 1rem;min-height:44px;text-decoration:none;display:inline-block}button:disabled{opacity:.55}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:3px}img{display:block;max-width:100%;max-height:24rem;object-fit:contain;margin:1rem 0}[hidden]{display:none!important}.sub{color:#d2c4df}code{overflow-wrap:anywhere}
+</style></head><body><main>
+<header><a href="./index.html">← Torna ad Aegiron</a><h1>Recupera file</h1><p class="sub">Tenta di salvare la parte ancora leggibile. Nessun caricamento in rete; l’originale non viene modificato.</p></header>
+<section aria-label="Selezione del file"><label for="source"><strong>File generico danneggiato</strong></label><input id="source" type="file"><button id="run" disabled>Analizza e recupera</button><p class="sub">Massimo 64 MiB. Gli archivi cifrati non sono supportati.</p></section>
+<section aria-label="Esito"><p id="status" role="status" aria-live="polite">Seleziona un file per iniziare.</p><img id="preview" alt="Anteprima della copia recuperata" hidden><a id="download" class="download" hidden>Scarica copia</a></section>
+<section><h2>Formati e limiti</h2><p><strong>JPG, PNG, GIF e WebP:</strong> tenta di recuperare immagini o fotogrammi leggibili. Un JPG parziale può mostrare aree uniformi create dal decodificatore.</p><p><strong>BMP, PPM e PGM:</strong> conserva solo le righe complete. <strong>WAV:</strong> conserva solo i campioni completi di file PCM o float standard. <strong>TXT, CSV, TSV, LOG e JSONL:</strong> conserva il prefisso UTF-8 fino all’ultima riga completa; non verifica la struttura dei record.</p><p class="sub">Non ricostruisce i byte mancanti. Un file può rimanere irrecuperabile se mancano le intestazioni o se il danno è interno.</p></section>
+</main>
+<script id="recovery-core">
+"use strict";
+const FileRecovery = (() => {
+  const B=(...xs)=>Uint8Array.of(...xs);
+  const A=(s)=>new TextEncoder().encode(s);
+  function cat(...chunks){const u=new Uint8Array(chunks.reduce((n,x)=>n+x.length,0));let o=0;for(const c of chunks){u.set(c,o);o+=c.length;}return u}
+  function at(u,o,s){return o>=0&&o+s.length<=u.length&&Array.from(s,(v,i)=>u[o+i]===v.charCodeAt(0)).every(Boolean)}
+  function fail(s){throw new Error(s)}
+  const incomplete="Non ho trovato una parte recuperabile in questo file.";
+  const CRC=Uint32Array.from({length:256},(_,i)=>{for(let k=0;k<8;k++)i=(i>>>1)^((i&1)?0xedb88320:0);return i>>>0});
+  function crc(u){let v=0xffffffff;for(const x of u)v=(v>>>8)^CRC[(v^x)&255];return (v^0xffffffff)>>>0}
+  function guard(w,h){if(!w||!h||w<0||h<0||w*h>16000000)fail("Dimensioni non valide o troppo grandi per l’anteprima.")}
+  const make=(data,ext,mime,message,image=false)=>({data,ext,mime,message,image});
+  const noDamage=()=>fail("Non ho trovato un troncamento riparabile per questo formato.");
+  function jpeg(u,d){
+    let p=2,sof=false,scan=false,entropy=false,cut=u.length;
+    while(p<u.length){
+      if(entropy&&u[p]!==255){p++;continue}
+      const begin=p;
+      if(u[p++]!==255)fail(incomplete);
+      while(p<u.length&&u[p]===255)p++;
+      if(p>=u.length){cut=begin;break}
+      const m=u[p++];
+      if(entropy&&(m===0||(m>=0xd0&&m<=0xd7)))continue;
+      if(m===0xd9)noDamage();
+      if(p+2>u.length){cut=begin;break}
+      const n=d.getUint16(p);
+      if(n<2)fail(incomplete);
+      if(p+n>u.length){cut=begin;break}
+      if([0xc0,0xc1,0xc2].includes(m)){
+        if(n<8)fail(incomplete);
+        guard(d.getUint16(p+5),d.getUint16(p+3));sof=true;
+      }
+      entropy=m===0xda;if(entropy)scan=true;p+=n;
+    }
+    if(!sof||!scan)fail(incomplete);
+    return make(cat(u.subarray(0,cut),B(255,217)),"jpg","image/jpeg","JPG: chiusura ricreata. Possibili aree mancanti o alterate.",true);
+  }
+  function png(u,d){
+    let p=8,idat=false;
+    while(p+12<=u.length){
+      const size=d.getUint32(p);const end=p+12+size;
+      if(end>u.length){if(at(u,p+4,"IDAT"))fail(incomplete);break}
+      if(crc(u.subarray(p+4,end-4))!==d.getUint32(end-4))fail("PNG: un blocco ha dati corrotti, non solo troncati.");
+      if(p===8){if(!at(u,p+4,"IHDR")||size!==13)fail(incomplete);guard(d.getUint32(p+8),d.getUint32(p+12));}
+      if(at(u,p+4,"IEND"))noDamage();
+      if(at(u,p+4,"IDAT"))idat=true;p=end;
+    }
+    if(!idat)fail(incomplete);
+    return make(cat(u.subarray(0,p),B(0,0,0,0,73,69,78,68,174,66,96,130)),"png","image/png","PNG: conservati i blocchi integri, ricreata la chiusura.",true);
+  }
+  function gif(u,d){
+    if(u.length<13)fail(incomplete);
+    guard(d.getUint16(6,true),d.getUint16(8,true));
+    let p=13+(u[10]&128?3*(2<<(u[10]&7)):0),end=0,frames=0;
+    function blocks(){while(p<u.length){const n=u[p++];if(!n)return true;if(p+n>u.length)return false;p+=n}return false}
+    while(p<u.length&&frames<2000){
+      const k=u[p++];
+      if(k===0x3b)noDamage();
+      if(k===0x21){if(p>=u.length)break;p++;if(!blocks())break;continue}
+      if(k!==0x2c||p+9>u.length)break;
+      guard(d.getUint16(p+4,true),d.getUint16(p+6,true));
+      const f=u[p+8];p+=9+(f&128?3*(2<<(f&7)):0);
+      if(p>=u.length||u[p]<2||u[p]>8)break;p++;
+      if(!blocks())break;frames++;end=p;
+    }
+    if(!frames)fail(incomplete);
+    return make(cat(u.subarray(0,end),B(0x3b)),"gif","image/gif","GIF: "+frames+(frames===1?" fotogramma conservato.":" fotogrammi conservati."),true);
+  }
+  function webp(u,d){
+    if(u.length<20||!(at(u,12,"VP8 ")||at(u,12,"VP8L")))fail("WebP: supportato solo il formato semplice con un blocco immagine completo.");
+    const size=d.getUint32(16,true),end=20+size+(size&1);
+    if(!size||end>u.length+1||20+size>u.length)fail(incomplete);
+    if(d.getUint32(4,true)===end-8&&u.length===end)noDamage();
+    if(at(u,12,"VP8L")){if(size<5||u[20]!==47)fail(incomplete);const x=d.getUint32(21,true);guard((x&16383)+1,((x>>>14)&16383)+1)}
+    else{if(size<10||u[23]!==157||u[24]!==1||u[25]!==42)fail(incomplete);guard(d.getUint16(26,true)&16383,d.getUint16(28,true)&16383)}
+    const a=cat(u.subarray(0,end),u.length<end?B(0):B());new DataView(a.buffer).setUint32(4,end-8,true);
+    return make(a,"webp","image/webp","WebP semplice: preservato il blocco immagine completo.",true);
+  }
+  function bmp(u,d){
+    if(u.length<54||d.getUint32(14,true)!==40||d.getUint16(26,true)!==1||d.getUint32(30,true)!==0)fail("BMP: supportato solo il formato non compresso a 24 o 32 bit.");
+    const start=d.getUint32(10,true),w=d.getInt32(18,true),h=d.getInt32(22,true),bits=d.getUint16(28,true);
+    guard(w,Math.abs(h));if(start<54||start>u.length||![24,32].includes(bits))fail(incomplete);
+    const stride=Math.ceil(w*bits/32)*4,rows=Math.min(Math.abs(h),Math.floor((u.length-start)/stride));
+    if(!rows)fail(incomplete);if(rows===Math.abs(h))noDamage();
+    const a=u.slice(0,start+rows*stride),v=new DataView(a.buffer);
+    v.setUint32(2,a.length,true);v.setInt32(22,Math.sign(h)*rows,true);v.setUint32(34,rows*stride,true);
+    return make(a,"bmp","image/bmp","BMP: "+rows+"/"+Math.abs(h)+" righe "+(h<0?"dall’alto":"dal basso")+" recuperate.",true);
+  }
+  function wav(u,d){
+    let fmt=null,p=12;
+    while(p+8<=u.length){
+      const size=d.getUint32(p+4,true),s=p+8, end=s+size;
+      if(at(u,p,"fmt ")&&size>=16&&end<=u.length){
+        const codec=d.getUint16(s,true),channels=d.getUint16(s+2,true),rate=d.getUint32(s+4,true),byteRate=d.getUint32(s+8,true),align=d.getUint16(s+12,true),bits=d.getUint16(s+14,true);
+        if(!channels||channels>32||!rate||!align||align!==channels*bits/8||byteRate!==rate*align||!((codec===1&&[8,16,24,32].includes(bits))||(codec===3&&[32,64].includes(bits))))fail("WAV: codifica non supportata.");
+        fmt={start:s,rate,align};
+      }
+      if(at(u,p,"data")){
+        if(!fmt)fail(incomplete);
+        const n=Math.floor(Math.min(size,u.length-s)/fmt.align)*fmt.align;
+        if(!n)fail(incomplete);
+        if(n===size&&d.getUint32(4,true)+8<=u.length)noDamage();
+        const a=new Uint8Array(44+n+(n&1)),v=new DataView(a.buffer);
+        a.set(A("RIFF"),0);v.setUint32(4,a.length-8,true);a.set(A("WAVEfmt "),8);v.setUint32(16,16,true);
+        a.set(u.subarray(fmt.start,fmt.start+16),20);a.set(A("data"),36);v.setUint32(40,n,true);a.set(u.subarray(s,s+n),44);
+        return make(a,"wav","audio/wav","WAV: "+(n/fmt.align)+" campioni completi per canale ("+(n/fmt.align/fmt.rate).toFixed(3)+" s).");
+      }
+      if(end>u.length)break;p=end+(size&1);
+    }fail(incomplete);
+  }
+  function pnm(u){
+    const limit=Math.min(u.length,4096);let p=2;
+    const ws=c=>[9,10,13,32].includes(c);
+    function token(){while(p<limit){if(ws(u[p]))p++;else if(u[p]===35){while(p<limit&&u[p]!==10)p++;}else break}
+      const s=p;while(p<limit&&u[p]>=48&&u[p]<=57)p++;if(s===p||p===limit||!ws(u[p]))fail(incomplete);
+      return Number(String.fromCharCode(...u.subarray(s,p)));
+    }
+    const w=token(),h=token(),max=token();guard(w,h);
+    if(max<1||max>65535)fail(incomplete);if(u[p++]===13&&u[p]===10)p++;
+    const color=u[1]===54, stride=w*(color?3:1)*(max>255?2:1),rows=Math.min(h,Math.floor((u.length-p)/stride));
+    if(!rows)fail(incomplete);if(rows===h)noDamage();
+    const a=cat(A((color?"P6":"P5")+"\n"+w+" "+rows+"\n"+max+"\n"),u.subarray(p,p+rows*stride));
+    return make(a,color?"ppm":"pgm",color?"image/x-portable-pixmap":"image/x-portable-graymap","Conservate "+rows+"/"+h+" righe complete dall’alto.");
+  }
+  function txt(u,ext){
+    let end=u.lastIndexOf(10)+1;if(end===u.length)noDamage();if(!end)fail(incomplete);
+    let s;try{s=new TextDecoder("utf-8",{fatal:true}).decode(u.subarray(0,end));}catch{fail("Il prefisso non è testo UTF-8 valido.")}
+    if(/[\x00-\x08\x0B\x0C\x0E-\x1F]/.test(s))fail("Il prefisso non sembra testo semplice.");
+    return make(u.slice(0,end),ext,"text/plain","Conservate le righe UTF-8 complete. L’ultima riga senza terminatore è stata esclusa.");
+  }
+  function recover(u,name=""){
+    if(!u.length||u.length>64*1024*1024)fail("Scegli un file non vuoto di massimo 64 MiB.");
+    if(at(u,0,"AEGIRON1")||/\.aegiron$/i.test(name))fail("Gli archivi cifrati restano esclusi dal recupero.");
+    const d=new DataView(u.buffer,u.byteOffset,u.byteLength);
+    if(u.length>=4&&u[0]===255&&u[1]===216)return jpeg(u,d);
+    if(at(u,0,"\x89PNG\r\n\x1a\n"))return png(u,d);
+    if(at(u,0,"GIF87a")||at(u,0,"GIF89a"))return gif(u,d);
+    if(at(u,0,"RIFF")&&at(u,8,"WEBP"))return webp(u,d);
+    if(at(u,0,"RIFF")&&at(u,8,"WAVE"))return wav(u,d);
+    if(at(u,0,"BM"))return bmp(u,d);
+    if(at(u,0,"P5")||at(u,0,"P6"))return pnm(u);
+    const ext=name.match(/\.(txt|csv|tsv|log|jsonl)$/i)?.[1]?.toLowerCase();
+    if(ext)return txt(u,ext);
+    fail("Formato non supportato oppure intestazione non leggibile.");
+  }
+  return {recover};
+})();
+</script>
+<script>
+"use strict";
+const el=(s)=>document.getElementById(s);
+const source=el("source"),run=el("run"),status=el("status"),preview=el("preview"),download=el("download");
+let url="",revision=0;
+function reset(){preview.hidden=true;preview.removeAttribute("src");download.hidden=true;download.removeAttribute("href");if(url){URL.revokeObjectURL(url);url=""}}
+source.addEventListener("change",()=>{revision++;reset();run.disabled=!source.files.length;status.textContent=source.files.length?"File pronto per l’analisi.":"Seleziona un file per iniziare."});
+run.addEventListener("click",async()=>{
+  const f=source.files[0];if(!f)return;
+  const version=++revision;reset();run.disabled=true;status.textContent="Analisi in corso…";
+  try{
+    if(f.size>64*1024*1024)throw new Error("Il file supera il limite di 64 MiB.");
+    const r=FileRecovery.recover(new Uint8Array(await f.arrayBuffer()),f.name);
+    if(version!==revision)return;
+    url=URL.createObjectURL(new Blob([r.data],{type:r.mime}));
+    if(r.image){
+      preview.src=url;
+      try{await preview.decode()}catch{throw new Error("Il browser non riesce a visualizzare una copia recuperabile.")}
+      if(version!==revision)return;
+      preview.hidden=false;
+    }
+    download.href=url;
+    download.download=(f.name.replace(/\.[^.]+$/,"").slice(0,120)||"file")+"-recuperato."+r.ext;
+    download.hidden=false;status.textContent=r.message;
+  }catch(e){if(version===revision){reset();status.textContent=e.message;}}
+  finally{if(version===revision)run.disabled=false;}
+});
+</script>
+</body></html>

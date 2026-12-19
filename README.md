@@ -19,8 +19,12 @@ I dati, la password e il file chiave vengono elaborati nel browser. GitHub Pages
 
 Il layout e i flussi di cifratura, riapertura e download sono stati verificati con Chromium e WebKit, anche con schermi mobili simulati. I test funzionali non sono un audit crittografico indipendente. Prima di affidare file importanti all’app, fai una prova di ripristino e conserva una copia di sicurezza.
 
+## Recupero dei file danneggiati
+
+Apri [Recupera file](https://alexander291938937.github.io/Aegiron/recovery.html) dal menu iniziale. Il recupero avviene nel browser senza modificare l’originale. Sono supportati casi specifici di troncamento per JPG, PNG, GIF, WebP semplice, BMP non compresso, PPM/PGM, WAV PCM/float e testo UTF-8 (TXT, CSV, TSV, LOG, JSONL). Il risultato è sempre una copia; non si ricostruiscono i dati mancanti. Il limite è 64 MiB per file. Gli archivi cifrati non sono supportati da questo strumento.
+
 ## Sviluppo e pubblicazione
 
-La pagina è autosufficiente: `index.html` contiene HTML, CSS e JavaScript, senza dipendenze esterne o passaggi di compilazione. Per provarla puoi aprire il file oppure servirlo su localhost, per esempio con `python3 -m http.server 8000`.
+Le pagine sono autosufficienti: `recovery.html` è lo strumento separato, mentre `index.html` contiene HTML, CSS e JavaScript, senza dipendenze esterne o passaggi di compilazione. Per provarla puoi aprire il file oppure servirlo su localhost, per esempio con `python3 -m http.server 8000`.
 
 Per GitHub Pages: **Settings → Pages → Deploy from a branch → main → / (root)**. Il file `.nojekyll` indica a GitHub Pages di servire direttamente i contenuti statici.
